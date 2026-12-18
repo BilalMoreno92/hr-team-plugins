@@ -19,6 +19,13 @@
       "description": "Interview skills for startups and SMBs: structured interview plans, question banks with scoring anchors, panel briefs, interview note clean-up and debrief summaries.",
       "category": "hr",
       "tags": ["hr", "interviews", "hiring", "structured-interviews", "scorecards"]
+    },
+    {
+      "name": "onboarding",
+      "source": "./plugins/onboarding",
+      "description": "Onboarding skills for startups and SMBs: welcome packs, first-week agendas, shared 30-60-90 day plans, manager onboarding checklists and buddy guides.",
+      "category": "hr",
+      "tags": ["hr", "onboarding", "new-hires", "employee-experience", "30-60-90"]
     }
   ]
 }

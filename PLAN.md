@@ -46,13 +46,13 @@ Legend: `[x]` done and validated · `[ ]` pending. Each department closes with i
 - [x] debrief-summary
 - [x] agent: interviews-lead
 
-### 3. onboarding
-- [ ] welcome-pack
-- [ ] first-week
-- [ ] 90-day-plan
-- [ ] manager-checklist
-- [ ] buddy-guide
-- [ ] agent: onboarding-lead
+### 3. onboarding ✅ (v0.1.0)
+- [x] welcome-pack
+- [x] first-week
+- [x] 90-day-plan
+- [x] manager-checklist
+- [x] buddy-guide
+- [x] agent: onboarding-lead
 
 ### 4. employee-comms
 - [ ] company-update
@@ -183,6 +183,10 @@ Legend: `[x]` done and validated · `[ ]` pending. Each department closes with i
 | 2026-12-18 | interviews: work samples in `interview-plan` are optional and bounded: only if they assess a scorecard competency, at most 2–3 h or a live session, with an alternative, paid if long, never real company work. |
 | 2026-12-18 | interviews: `note-cleanup` removes irrelevant or biased remarks from the clean notes and lists them separately for review; ratings and recommendations are copied exactly, never inferred. |
 | 2026-12-18 | interviews: `debrief-summary` summarises and never decides: no verdict, overall score or ranking; offers a decision-meeting agenda instead. The `interviews-lead` agent never recommends the hire either. |
+| 2026-12-18 | onboarding: `welcome-pack` = pre-start welcome email (manager by default, or a founder) + reusable welcome guide; first-day logistics stay in `day-one-plan`. |
+| 2026-12-18 | onboarding: `90-day-plan` is shared by manager and new hire; probation is handled only when the user mentions it (align dates, one-line warning, no rules). |
+| 2026-12-18 | onboarding: `manager-checklist` covers only the manager's own people actions to day 90; admin, IT, contract and payroll belong to `start-checklist`. |
+| 2026-12-18 | onboarding: `buddy-guide` = guide for the buddy + message introducing the buddy to the new hire. |
 | 2026-12-18 | Write repo files with LF line endings (Python `write_text` on Windows produces CRLF; use bytes or `newline="\n"`). |
 | 2026-12-18 | Subagent `skills:` lists plugin skills as `<plugin>:<skill>` (e.g. `recruiting:job-ad`): exact match in the CLI lookup; the bare name also resolves but loses to a same-named user or project skill. |
 

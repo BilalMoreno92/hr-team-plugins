@@ -1,0 +1,14 @@
+{
+  "name": "onboarding",
+  "displayName": "Onboarding",
+  "version": "0.1.0",
+  "description": "Onboarding skills for startups and SMBs: welcome packs, first-week agendas, shared 30-60-90 day plans, manager onboarding checklists and buddy guides.",
+  "author": {
+    "name": "bilalmoreno92",
+    "url": "https://github.com/bilalmoreno92"
+  },
+  "homepage": "https://github.com/bilalmoreno92/hr-team-plugins",
+  "repository": "https://github.com/bilalmoreno92/hr-team-plugins",
+  "license": "MIT",
+  "keywords": ["hr", "onboarding", "new-hires", "employee-experience", "30-60-90"]
+}
