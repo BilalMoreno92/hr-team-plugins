@@ -1,0 +1,17 @@
+{
+  "name": "hr-team",
+  "description": "A complete HR team as Claude plugins: 10 departments, each with 5 standalone skills and an optional orchestrating subagent. Works in Claude chat, Cowork and Claude Code.",
+  "owner": {
+    "name": "bilalmoreno92",
+    "url": "https://github.com/bilalmoreno92"
+  },
+  "plugins": [
+    {
+      "name": "recruiting",
+      "source": "./plugins/recruiting",
+      "description": "Recruiting skills for startups and SMBs: role briefs, inclusive job ads, sourcing plans, candidate outreach and candidate status updates.",
+      "category": "hr",
+      "tags": ["hr", "recruiting", "hiring", "job-ads", "talent-acquisition"]
+    }
+  ]
+}

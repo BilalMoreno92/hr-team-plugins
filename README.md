@@ -1,0 +1,110 @@
+# HR Team: a complete HR department as Claude plugins
+
+**HR Team** is a public plugin marketplace that gives Claude a full HR team for startups and SMBs: **10 departments**, each one a plugin with **5 standalone skills** and an optional **subagent** that chains them for longer jobs.
+
+The skills work in **Claude chat, Cowork and Claude Code**. They produce drafts with clear placeholders, use inclusive language, keep employee data to a minimum and flag when you need a lawyer or specialist.
+
+> **Status:** early development. Only `recruiting` → `job-ad` is available today. See [PLAN.md](PLAN.md) for progress.
+
+## Departments and skills
+
+| # | Plugin | Skills | Status |
+|---|---|---|---|
+| 1 | `recruiting` | `role-brief`, `job-ad`, `sourcing-plan`, `outreach-writer`, `candidate-updates` | In progress (`job-ad` available) |
+| 2 | `interviews` | `interview-plan`, `question-bank`, `panel-brief`, `note-cleanup`, `debrief-summary` | Planned |
+| 3 | `onboarding` | `welcome-pack`, `first-week`, `90-day-plan`, `manager-checklist`, `buddy-guide` | Planned |
+| 4 | `employee-comms` | `company-update`, `policy-notice`, `faq-writer`, `change-message`, `survey-summary` | Planned |
+| 5 | `learning-performance` | `skills-gap`, `learning-path`, `goal-drafter`, `review-prep`, `feedback-notes` | Planned |
+| 6 | `workforce-planning` | `headcount-plan`, `capacity-check`, `org-mapper`, `budget-note`, `req-builder` | Planned |
+| 7 | `people-reporting` | `hr-dashboard`, `hiring-report`, `attrition-review`, `pulse-analysis`, `board-summary` | Planned |
+| 8 | `offers-and-starts` | `offer-packet`, `approval-tracker`, `reference-prep`, `start-checklist`, `day-one-plan` | Planned |
+| 9 | `policy-handbook` | `policy-draft`, `handbook-update`, `leave-guide`, `counsel-flags`, `case-notes` | Planned |
+| 10 | `international-hiring` | `location-brief`, `start-dependencies`, `relocation-plan`, `visa-questions`, `counsel-brief` | Planned |
+
+Each department also gets an optional `<department>-lead` subagent once its five skills are done.
+
+## Install in the Claude app (web or desktop: chat and Cowork)
+
+**Option A: add the marketplace (recommended, gets updates)**
+
+1. Open **Customize › Plugins** (<https://claude.ai/customize/plugins>).
+2. Select **Add › Add marketplace**.
+3. Enter `bilalmoreno92/hr-team-plugins` (or `https://github.com/bilalmoreno92/hr-team-plugins`).
+4. Install the departments you want from the marketplace list.
+
+**Option B: upload a single plugin**
+
+1. Get the plugin zip, for example `recruiting-0.1.0.zip`, from the repository's Releases page (when available) or build it yourself (see [Packaging](#packaging)).
+2. Open **Customize › Plugins › Add › Upload plugin** and select the zip.
+
+Uploaded plugins don't update on their own. Upload the new zip to update.
+
+## Install in Claude Code
+
+```bash
+claude plugin marketplace add bilalmoreno92/hr-team-plugins
+claude plugin install recruiting@hr-team
+```
+
+You can do the same inside a session with `/plugin marketplace add bilalmoreno92/hr-team-plugins` and `/plugin install recruiting@hr-team`. Install only the departments you need, for example `claude plugin install onboarding@hr-team`.
+
+## How to use it
+
+**In Claude chat and Cowork**, type `/` in the message box and pick a skill (the menu shows the plugin name next to it). You can also open the **+** menu › Plugins, or simply describe what you need and Claude picks the matching skill:
+
+> Write a job ad for a senior backend engineer, remote in Europe, salary 70–85k EUR.
+
+**In Claude Code**, call a skill as `/<plugin>:<skill>`:
+
+```text
+/recruiting:job-ad Product designer, hybrid in Madrid, 3 days in office. Must have: Figma, design systems, B2B SaaS.
+```
+
+Or just ask in plain language and Claude chooses the skill.
+
+Every skill works with what you give it. If something essential is missing it asks (at most a few questions); otherwise it leaves visible `[placeholders]` instead of inventing facts. Each skill accepts the output of the previous one in the chain, or the same information pasted by hand.
+
+## Compatibility
+
+| Component | Claude chat | Cowork | Claude Code |
+|---|---|---|---|
+| Skills (`skills/<name>/SKILL.md`) | ✅ | ✅ | ✅ |
+| Subagents (`agents/*.md`) | ❌ Ignored | ✅ | ✅ |
+| Hooks | Not used in this project | — | — |
+
+The skills hold all the value. The subagents only chain a department's skills for long jobs, so every plugin is fully useful in chat.
+
+> **Team and Enterprise accounts:** an organization Owner can turn off plugins, specific plugins or self-added marketplaces. If you don't see **Add marketplace** or **Upload plugin**, or a plugin is unavailable, ask your admin to allow it. Cowork plugins require a paid plan.
+
+## Updating
+
+- **Claude app:** on the marketplace's page, use **Check for updates**, or turn on **Sync automatically**.
+- **Claude Code:** run `claude plugin marketplace update hr-team`, then `claude plugin update recruiting@hr-team`. To update automatically, open `/plugin`, go to **Marketplaces** and turn on auto-update for `hr-team`.
+
+## Packaging
+
+Requires Python 3.9 or later (standard library only).
+
+```bash
+python scripts/validate_all.py               # validate the whole repo
+python scripts/package_plugin.py recruiting  # writes dist/recruiting-<version>.zip
+python scripts/package_plugin.py --all       # every plugin
+```
+
+## Contributing
+
+Contributions are welcome. Read [CLAUDE.md](CLAUDE.md) for the conventions and use the templates in [`templates/`](templates/).
+
+1. One skill or one department per pull request.
+2. Every skill must work standalone in chat, Cowork and Claude Code, with no dependency on a subagent or Claude Code-only tools.
+3. Use only portable frontmatter keys (`name`, `description`, `metadata`) and write in English.
+4. Bump `version` in the plugin's `plugin.json`.
+5. Run `python scripts/validate_all.py` and make sure it passes.
+
+## Disclaimer
+
+These skills help you draft and organize HR work. **They are not legal advice.** The skills on policies, legal flags, visas, relocation and international hiring in particular **do not replace professional advice** from an employment lawyer, immigration specialist or tax advisor. Employment law differs by country and region and changes often. Always check the output against local law and your own policies before acting on it.
+
+## License
+
+[MIT](LICENSE) © 2026 bilalmoreno92

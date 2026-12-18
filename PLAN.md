@@ -1,0 +1,186 @@
+# PLAN.md: HR Team implementation plan
+
+Conventions are in [CLAUDE.md](CLAUDE.md). Each phase follows the cycle: analyse → ask → propose → **approval** → implement → validate → close (PLAN.md, commit, test instructions, stop).
+
+## Phase 0: foundation ✅
+
+- [x] Read the official docs (plugins, marketplaces, manifest, skills, subagents, Claude app plugins)
+- [x] Base structure: `.claude-plugin/marketplace.json`, `plugins/`, `.gitignore`, `LICENSE` (MIT)
+- [x] `README.md`, `CLAUDE.md`, `PLAN.md`
+- [x] `templates/SKILL.template.md`, `templates/AGENT.template.md`
+- [x] `scripts/validate_all.py`, `scripts/package_plugin.py`
+- [x] Pilot: `recruiting` plugin with one skill (`job-ad`), validated end to end
+
+## Implementation order
+
+Highest value and lowest legal risk first:
+
+1. `recruiting`
+2. `interviews`
+3. `onboarding`
+4. `employee-comms`
+5. `learning-performance`
+6. `workforce-planning`
+7. `people-reporting`
+8. `offers-and-starts`
+9. `policy-handbook`
+10. `international-hiring`
+
+## Checklist by department
+
+Legend: `[x]` done and validated · `[ ]` pending. Each department closes with its `<department>-lead` subagent, then validation and a commit.
+
+### 1. recruiting
+- [ ] role-brief
+- [x] job-ad (pilot, v0.1.0)
+- [ ] sourcing-plan
+- [ ] outreach-writer
+- [ ] candidate-updates
+- [ ] agent: recruiting-lead
+
+### 2. interviews
+- [ ] interview-plan
+- [ ] question-bank
+- [ ] panel-brief
+- [ ] note-cleanup
+- [ ] debrief-summary
+- [ ] agent: interviews-lead
+
+### 3. onboarding
+- [ ] welcome-pack
+- [ ] first-week
+- [ ] 90-day-plan
+- [ ] manager-checklist
+- [ ] buddy-guide
+- [ ] agent: onboarding-lead
+
+### 4. employee-comms
+- [ ] company-update
+- [ ] policy-notice
+- [ ] faq-writer
+- [ ] change-message
+- [ ] survey-summary
+- [ ] agent: employee-comms-lead
+
+### 5. learning-performance
+- [ ] skills-gap
+- [ ] learning-path
+- [ ] goal-drafter
+- [ ] review-prep
+- [ ] feedback-notes
+- [ ] agent: learning-performance-lead
+
+### 6. workforce-planning
+- [ ] headcount-plan
+- [ ] capacity-check
+- [ ] org-mapper
+- [ ] budget-note
+- [ ] req-builder
+- [ ] agent: workforce-planning-lead
+
+### 7. people-reporting
+- [ ] hr-dashboard
+- [ ] hiring-report
+- [ ] attrition-review
+- [ ] pulse-analysis
+- [ ] board-summary
+- [ ] agent: people-reporting-lead
+
+### 8. offers-and-starts
+- [ ] offer-packet
+- [ ] approval-tracker
+- [ ] reference-prep
+- [ ] start-checklist
+- [ ] day-one-plan
+- [ ] agent: offers-and-starts-lead
+
+### 9. policy-handbook
+- [ ] policy-draft
+- [ ] handbook-update
+- [ ] leave-guide
+- [ ] counsel-flags
+- [ ] case-notes
+- [ ] agent: policy-handbook-lead
+
+### 10. international-hiring
+- [ ] location-brief
+- [ ] start-dependencies
+- [ ] relocation-plan
+- [ ] visa-questions
+- [ ] counsel-brief
+- [ ] agent: international-hiring-lead
+
+## Dependencies between skills
+
+`A → B` means B can use A's output. **Every skill must also accept the same information pasted by hand**, so none of these links is mandatory.
+
+**Hiring chain**
+- workforce-planning: `capacity-check` → `headcount-plan` → `budget-note`; `org-mapper` → `headcount-plan` → `req-builder`
+- `req-builder` → recruiting: `role-brief` → `job-ad` → `sourcing-plan` → `outreach-writer`
+- `role-brief` → interviews: `interview-plan` → `question-bank` → `panel-brief`
+- interviews: `note-cleanup` → `debrief-summary`
+- recruiting: pipeline status → `candidate-updates` (also uses `debrief-summary` for outcomes)
+
+**Offer to start**
+- `debrief-summary` → offers-and-starts: `offer-packet` → `approval-tracker`
+- `role-brief` + `debrief-summary` → `reference-prep`
+- accepted offer → `start-checklist` → `day-one-plan`
+- `location-brief` → international-hiring: `start-dependencies` → `start-checklist` (for cross-border hires)
+
+**Onboarding and growth**
+- `day-one-plan` → onboarding: `welcome-pack` → `first-week` → `90-day-plan`
+- `start-checklist` → `manager-checklist`; `first-week` → `buddy-guide`
+- `90-day-plan` → learning-performance: `goal-drafter` → `review-prep` → `feedback-notes`
+- `role-brief` or `capacity-check` → `skills-gap` → `learning-path`
+
+**Policy and comms**
+- policy-handbook: `policy-draft` → `counsel-flags` → `handbook-update`; `case-notes` → `counsel-flags`
+- `policy-draft` or `leave-guide` → employee-comms: `policy-notice` → `faq-writer`
+- `company-update` / `change-message` → `faq-writer`
+
+**International**
+- `location-brief` → `relocation-plan`; `visa-questions` → `counsel-brief`
+
+**Reporting**
+- people-reporting: `hiring-report`, `attrition-review` and `pulse-analysis` → `hr-dashboard` → `board-summary`
+- `pulse-analysis` → employee-comms: `survey-summary`
+
+## Overlap watch-list (keep descriptions clearly separate)
+
+| Pair | Boundary |
+|---|---|
+| `survey-summary` vs `pulse-analysis` | `pulse-analysis` analyses the data for HR and leaders. `survey-summary` communicates the results to employees. |
+| `hr-dashboard` vs `board-summary` | Dashboard = recurring metrics for HR and leaders. Board summary = narrative for the board or investors. |
+| `hiring-report` vs `candidate-updates` | Report = aggregate pipeline metrics. Updates = messages to individual candidates. |
+| `start-checklist` vs `start-dependencies` | Start checklist = generic pre-start tasks. Start dependencies = cross-border blockers (permits, entity, payroll). |
+| `counsel-flags` vs `counsel-brief` | Flags = list legal risks in a policy or case. Brief = prepare questions and context for an immigration or international lawyer. |
+| `policy-draft` vs `leave-guide` vs `handbook-update` | Draft = a new policy. Leave guide = employee-facing explainer for leave types. Handbook update = changes to an existing handbook. |
+| `review-prep` vs `feedback-notes` | Review prep = prepare a formal performance review. Feedback notes = ongoing, informal feedback. |
+| `capacity-check` vs `skills-gap` | Capacity = workload versus people. Skills gap = abilities versus needs. |
+| `role-brief` vs `req-builder` | Req builder = approval request for a new headcount. Role brief = what the role is and who to hire. |
+| `policy-notice` vs `change-message` | Policy notice = announcing a policy. Change message = announcing an organisational or process change. |
+| `first-week` vs `day-one-plan` | Day-one plan = the logistics of the first day (offers-and-starts). First week = the new hire's agenda for days 1–5 (onboarding). |
+
+## Decisions made
+
+| Date | Decision |
+|---|---|
+| 2026-12-18 | Marketplace `hr-team`, repo `bilalmoreno92/hr-team-plugins`, MIT licence. |
+| 2026-12-18 | **All content in English**, including descriptions and trigger phrases. Skills answer in the user's language. |
+| 2026-12-18 | Audience: startups and SMBs (10–500 employees, small or no HR team, managers doing HR work). |
+| 2026-12-18 | Legislation: generic. Skills ask for the country when it matters, flag what depends on jurisdiction and recommend counsel. No default country. |
+| 2026-12-18 | Architecture: one plugin per department, 5 standalone skills + 1 optional `<department>-lead` subagent that only orchestrates. No hooks. |
+| 2026-12-18 | Order: value high / legal risk low (see above). Pilot = `recruiting:job-ad`. |
+| 2026-12-18 | SKILL.md frontmatter limited to portable keys (`name`, `description`, `metadata`). The Claude app rejects other keys. |
+| 2026-12-18 | `version` only in `plugin.json`, semver, bumped on every plugin change. Plugins are listed in the marketplace only when they validate. |
+| 2026-12-18 | Scripts in Python (standard library only) for cross-platform use. |
+| 2026-12-18 | Each plugin ships its own `README.md`: required by the plugin directory checks, and the zip doesn't include the root README. |
+
+## Open questions
+
+- [ ] **Subagent `skills:` format:** confirm whether plugin skills are listed as `job-ad` or `recruiting:job-ad`. Verify when building `recruiting-lead`.
+- [ ] **"+ › Plugins" path in Claude chat:** not confirmed in the docs (the docs mention the `/` menu). Verify in the app and fix the README if needed.
+- [ ] **Plugin icons:** the directory check suggests a square PNG, 512–2048 px (`.claude-plugin/icon.png`). Do we want icons? Optional.
+- [ ] **Distributing zips:** attach zips to GitHub Releases (manual or GitHub Action)? Decide before publishing.
+- [ ] **"All departments" bundle:** an optional `hr-team-all` meta-plugin using `dependencies`? Check support in the Claude app first.
+- [ ] **Free plan:** the docs list custom skill uploads for paid plans with code execution enabled. Document the exact availability once tested.

@@ -1,0 +1,14 @@
+{
+  "name": "recruiting",
+  "displayName": "Recruiting",
+  "version": "0.1.0",
+  "description": "Recruiting skills for startups and SMBs: role briefs, inclusive job ads, sourcing plans, candidate outreach and candidate status updates.",
+  "author": {
+    "name": "bilalmoreno92",
+    "url": "https://github.com/bilalmoreno92"
+  },
+  "homepage": "https://github.com/bilalmoreno92/hr-team-plugins",
+  "repository": "https://github.com/bilalmoreno92/hr-team-plugins",
+  "license": "MIT",
+  "keywords": ["hr", "recruiting", "hiring", "job-ads", "talent-acquisition"]
+}
