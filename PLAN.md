@@ -86,13 +86,13 @@ Legend: `[x]` done and validated · `[ ]` pending. Each department closes with i
 - [x] board-summary
 - [x] agent: people-reporting-lead
 
-### 8. offers-and-starts
-- [ ] offer-packet
-- [ ] approval-tracker
-- [ ] reference-prep
-- [ ] start-checklist
-- [ ] day-one-plan
-- [ ] agent: offers-and-starts-lead
+### 8. offers-and-starts ✅ (v0.1.0)
+- [x] offer-packet
+- [x] approval-tracker
+- [x] reference-prep
+- [x] start-checklist
+- [x] day-one-plan
+- [x] agent: offers-and-starts-lead
 
 ### 9. policy-handbook
 - [ ] policy-draft
@@ -206,6 +206,12 @@ Legend: `[x]` done and validated · `[ ]` pending. Each department closes with i
 | 2026-12-18 | people-reporting: diversity or other sensitive data is used only when the user provides it already aggregated, with a one-line legal flag; individual special-category data is never requested. |
 | 2026-12-18 | people-reporting: metric definitions (time to hire/fill, attrition, average headcount, eNPS, participation) are shared across `hiring-report`, `attrition-review`, `pulse-analysis`, `hr-dashboard` and `board-summary`; no external benchmarks from memory. |
 | 2026-12-18 | people-reporting: `pulse-analysis` frames drivers as hypotheses, never causal claims, and never tries to identify respondents; it hands off to `employee-comms:survey-summary`. |
+| 2026-12-18 | offers-and-starts: `offer-packet` returns an offer summary, call script, offer letter draft under a standing HR/legal-review banner and counter-offer guidance with a pay equity check (band and peers only from data given; no salary-history basis where restricted); it never drafts the employment contract or contractual clauses. |
+| 2026-12-18 | offers-and-starts: `reference-prep` runs only with the candidate's explicit consent and only with referees the candidate names; no backdoor references; a negative reference is checked against other evidence before it counts. |
+| 2026-12-18 | offers-and-starts: `start-checklist` covers single-country pre-start admin with owners and dates; country-specific documents and deadlines stay as placeholders; cross-border hires stop and go to `international-hiring:start-dependencies`. |
+| 2026-12-18 | offers-and-starts: `day-one-plan` covers first-day logistics only and points to `onboarding:first-week` for the agenda; it never asks for ID or bank details by email. |
+| 2026-12-18 | offers-and-starts: `approval-tracker` uses only the company's own approval chain (a proposed chain is marked `[to confirm]`) and works back the latest approval dates from the start date. |
+| 2026-12-18 | offers-and-starts: the `offers-and-starts-lead` agent shows the standard offer-letter review banner without stopping; extra legal flags, problem references, failed checks and cross-border hires are hard stops. |
 | 2026-12-18 | Write repo files with LF line endings (Python `write_text` on Windows produces CRLF; use bytes or `newline="\n"`). |
 | 2026-12-18 | Subagent `skills:` lists plugin skills as `<plugin>:<skill>` (e.g. `recruiting:job-ad`): exact match in the CLI lookup; the bare name also resolves but loses to a same-named user or project skill. |
 

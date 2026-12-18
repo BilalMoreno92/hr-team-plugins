@@ -54,6 +54,13 @@
       "description": "People reporting skills for startups and SMBs: hiring reports, attrition reviews, pulse survey analysis, HR dashboards and the people section of board updates.",
       "category": "hr",
       "tags": ["hr", "people-analytics", "hr-metrics", "reporting", "dashboards"]
+    },
+    {
+      "name": "offers-and-starts",
+      "source": "./plugins/offers-and-starts",
+      "description": "Offer-to-start skills for startups and SMBs: offer packets, approval tracking, reference checks, pre-start checklists and first-day plans.",
+      "category": "hr",
+      "tags": ["hr", "offers", "hiring", "pre-boarding", "reference-checks"]
     }
   ]
 }
