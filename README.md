@@ -4,7 +4,7 @@
 
 The skills work in **Claude chat, Cowork and Claude Code**. They produce drafts with clear placeholders, use inclusive language, keep employee data to a minimum and flag when you need a lawyer or specialist.
 
-> **Status:** early development. `recruiting`, `interviews`, `onboarding`, `employee-comms`, `learning-performance`, `workforce-planning`, `people-reporting`, `offers-and-starts` and `policy-handbook` are complete (5 skills + a `<department>-lead` subagent each); the other one are planned.
+> **Status:** all ten departments are available, each with 5 skills and an optional `<department>-lead` subagent (v0.1.0; `recruiting` v0.2.0). Early release: the subagents have not yet been tested in a live Cowork or Claude Code run. See [PLAN.md](PLAN.md) for open questions.
 
 ## Departments and skills
 
@@ -19,7 +19,7 @@ The skills work in **Claude chat, Cowork and Claude Code**. They produce drafts 
 | 7 | `people-reporting` | `hr-dashboard`, `hiring-report`, `attrition-review`, `pulse-analysis`, `board-summary` | Available |
 | 8 | `offers-and-starts` | `offer-packet`, `approval-tracker`, `reference-prep`, `start-checklist`, `day-one-plan` | Available |
 | 9 | `policy-handbook` | `policy-draft`, `handbook-update`, `leave-guide`, `counsel-flags`, `case-notes` | Available |
-| 10 | `international-hiring` | `location-brief`, `start-dependencies`, `relocation-plan`, `visa-questions`, `counsel-brief` | Planned |
+| 10 | `international-hiring` | `location-brief`, `start-dependencies`, `relocation-plan`, `visa-questions`, `counsel-brief` | Available |
 
 Each department also gets an optional `<department>-lead` subagent once its five skills are done.
 

@@ -11,6 +11,10 @@ Conventions are in [CLAUDE.md](CLAUDE.md). Each phase follows the cycle: analyse
 - [x] `scripts/validate_all.py`, `scripts/package_plugin.py`
 - [x] Pilot: `recruiting` plugin with one skill (`job-ad`), validated end to end
 
+## Phases 1–10: departments ✅
+
+All ten departments are built, validated (`validate_all.py --strict`) and listed in the marketplace, one commit per department. Departments 5–10 were built with one session or subagent per skill or agent, after all their questions were asked up front (2026-12-18). Still open: a live test of the `<department>-lead` subagents and the open questions below.
+
 ## Implementation order
 
 Highest value and lowest legal risk first:
@@ -102,13 +106,13 @@ Legend: `[x]` done and validated · `[ ]` pending. Each department closes with i
 - [x] case-notes
 - [x] agent: policy-handbook-lead
 
-### 10. international-hiring
-- [ ] location-brief
-- [ ] start-dependencies
-- [ ] relocation-plan
-- [ ] visa-questions
-- [ ] counsel-brief
-- [ ] agent: international-hiring-lead
+### 10. international-hiring ✅ (v0.1.0)
+- [x] location-brief
+- [x] start-dependencies
+- [x] relocation-plan
+- [x] visa-questions
+- [x] counsel-brief
+- [x] agent: international-hiring-lead
 
 ## Dependencies between skills
 
@@ -218,6 +222,11 @@ Legend: `[x]` done and validated · `[ ]` pending. Each department closes with i
 | 2026-12-18 | policy-handbook: `case-notes` records a neutral, sourced chronology and evidence list and never decides: no findings of guilt, credibility judgements, sanctions or outcome, warning or dismissal letters. |
 | 2026-12-18 | policy-handbook: `counsel-flags` spots issues for an employment lawyer (flags, facts, questions, "do not do yet") and turns "is this legal?" into a question for counsel. |
 | 2026-12-18 | policy-handbook: the `policy-handbook-lead` agent always stops after `counsel-flags` until counsel has reviewed or the user explicitly continues, and stops at once on urgent flags. |
+| 2026-12-18 | international-hiring: no skill states a country's employment, tax, social security, payroll or immigration facts from memory; each becomes a question or placeholder unless the user provides it or a searched source is cited. |
+| 2026-12-18 | international-hiring: `location-brief` compares employer of record, own entity and contractor in general terms only, with a contractor misclassification warning, and never asks for nationality. |
+| 2026-12-18 | international-hiring: `visa-questions` prepares facts, documents and questions for an immigration lawyer and never assesses eligibility or ranks routes. |
+| 2026-12-18 | international-hiring: `start-dependencies` tracks only cross-border blockers and gives no start date while a critical lead time is unknown; once blockers clear it hands off to `offers-and-starts:start-checklist`; it also takes the start-date blockers of a relocation. |
+| 2026-12-18 | international-hiring: the `international-hiring-lead` agent always stops after `counsel-brief` until counsel answers or the user explicitly continues, and stops at once on urgent flags (work without permission, refused or expiring permits, sanctions, permanent establishment). |
 | 2026-12-18 | Write repo files with LF line endings (Python `write_text` on Windows produces CRLF; use bytes or `newline="\n"`). |
 | 2026-12-18 | Subagent `skills:` lists plugin skills as `<plugin>:<skill>` (e.g. `recruiting:job-ad`): exact match in the CLI lookup; the bare name also resolves but loses to a same-named user or project skill. |
 

@@ -68,6 +68,13 @@
       "description": "Policy and employee relations skills for startups and SMBs: policy drafts, handbook updates, employee leave guides, legal risk flags for counsel and factual case notes.",
       "category": "hr",
       "tags": ["hr", "policies", "employee-handbook", "employee-relations", "compliance"]
+    },
+    {
+      "name": "international-hiring",
+      "source": "./plugins/international-hiring",
+      "description": "International hiring skills for startups and SMBs: location briefs, cross-border start dependencies, relocation plans, visa question preparation and briefs for immigration or international employment counsel.",
+      "category": "hr",
+      "tags": ["hr", "international-hiring", "global-mobility", "immigration", "employer-of-record"]
     }
   ]
 }
