@@ -12,6 +12,13 @@
       "description": "Recruiting skills for startups and SMBs: role briefs, inclusive job ads, sourcing plans, candidate outreach and candidate status updates.",
       "category": "hr",
       "tags": ["hr", "recruiting", "hiring", "job-ads", "talent-acquisition"]
+    },
+    {
+      "name": "interviews",
+      "source": "./plugins/interviews",
+      "description": "Interview skills for startups and SMBs: structured interview plans, question banks with scoring anchors, panel briefs, interview note clean-up and debrief summaries.",
+      "category": "hr",
+      "tags": ["hr", "interviews", "hiring", "structured-interviews", "scorecards"]
     }
   ]
 }

@@ -38,13 +38,13 @@ Legend: `[x]` done and validated · `[ ]` pending. Each department closes with i
 - [x] candidate-updates
 - [x] agent: recruiting-lead
 
-### 2. interviews
-- [ ] interview-plan
-- [ ] question-bank
-- [ ] panel-brief
-- [ ] note-cleanup
-- [ ] debrief-summary
-- [ ] agent: interviews-lead
+### 2. interviews ✅ (v0.1.0)
+- [x] interview-plan
+- [x] question-bank
+- [x] panel-brief
+- [x] note-cleanup
+- [x] debrief-summary
+- [x] agent: interviews-lead
 
 ### 3. onboarding
 - [ ] welcome-pack
@@ -179,6 +179,11 @@ Legend: `[x]` done and validated · `[ ]` pending. Each department closes with i
 | 2026-12-18 | recruiting: `role-brief` returns brief + interview scorecard (reused by `interview-plan`); salary band only as a placeholder. |
 | 2026-12-18 | recruiting: `sourcing-plan` covers channels, Boolean strings and funnel math; conversion rates are editable defaults, never benchmarks. |
 | 2026-12-18 | recruiting: `candidate-updates` rejections are generic by default; 1–2 criteria-based feedback points only on request, with bias check and legal warning. |
+| 2026-12-18 | interviews: `question-bank` writes behavioural and situational questions with probes and 1–4 anchors (same scale as `role-brief`); technical skills get work-sample ideas only, no deep discipline-specific questions. |
+| 2026-12-18 | interviews: work samples in `interview-plan` are optional and bounded: only if they assess a scorecard competency, at most 2–3 h or a live session, with an alternative, paid if long, never real company work. |
+| 2026-12-18 | interviews: `note-cleanup` removes irrelevant or biased remarks from the clean notes and lists them separately for review; ratings and recommendations are copied exactly, never inferred. |
+| 2026-12-18 | interviews: `debrief-summary` summarises and never decides: no verdict, overall score or ranking; offers a decision-meeting agenda instead. The `interviews-lead` agent never recommends the hire either. |
+| 2026-12-18 | Write repo files with LF line endings (Python `write_text` on Windows produces CRLF; use bytes or `newline="\n"`). |
 | 2026-12-18 | Subagent `skills:` lists plugin skills as `<plugin>:<skill>` (e.g. `recruiting:job-ad`): exact match in the CLI lookup; the bare name also resolves but loses to a same-named user or project skill. |
 
 ## Open questions

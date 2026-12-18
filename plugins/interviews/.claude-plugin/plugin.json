@@ -1,0 +1,14 @@
+{
+  "name": "interviews",
+  "displayName": "Interviews",
+  "version": "0.1.0",
+  "description": "Interview skills for startups and SMBs: structured interview plans, question banks with scoring anchors, panel briefs, interview note clean-up and debrief summaries.",
+  "author": {
+    "name": "bilalmoreno92",
+    "url": "https://github.com/bilalmoreno92"
+  },
+  "homepage": "https://github.com/bilalmoreno92/hr-team-plugins",
+  "repository": "https://github.com/bilalmoreno92/hr-team-plugins",
+  "license": "MIT",
+  "keywords": ["hr", "interviews", "hiring", "structured-interviews", "scorecards"]
+}
