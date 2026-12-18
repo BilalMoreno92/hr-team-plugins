@@ -94,13 +94,13 @@ Legend: `[x]` done and validated · `[ ]` pending. Each department closes with i
 - [x] day-one-plan
 - [x] agent: offers-and-starts-lead
 
-### 9. policy-handbook
-- [ ] policy-draft
-- [ ] handbook-update
-- [ ] leave-guide
-- [ ] counsel-flags
-- [ ] case-notes
-- [ ] agent: policy-handbook-lead
+### 9. policy-handbook ✅ (v0.1.0)
+- [x] policy-draft
+- [x] handbook-update
+- [x] leave-guide
+- [x] counsel-flags
+- [x] case-notes
+- [x] agent: policy-handbook-lead
 
 ### 10. international-hiring
 - [ ] location-brief
@@ -212,6 +212,12 @@ Legend: `[x]` done and validated · `[ ]` pending. Each department closes with i
 | 2026-12-18 | offers-and-starts: `day-one-plan` covers first-day logistics only and points to `onboarding:first-week` for the agenda; it never asks for ID or bank details by email. |
 | 2026-12-18 | offers-and-starts: `approval-tracker` uses only the company's own approval chain (a proposed chain is marked `[to confirm]`) and works back the latest approval dates from the start date. |
 | 2026-12-18 | offers-and-starts: the `offers-and-starts-lead` agent shows the standard offer-letter review banner without stopping; extra legal flags, problem references, failed checks and cross-border hires are hard stops. |
+| 2026-12-18 | policy-handbook: no skill states statutory minimums, legal figures or legal conclusions; every point that depends on law is a `[check local law: …]` placeholder, and drafts carry a "Draft — not legal advice" banner. |
+| 2026-12-18 | policy-handbook: `policy-draft` drafts any policy from the company's own choices, listing undecided points under "Decisions to make" and ending with the local-law checks for counsel; high-risk topics get a stronger review note. |
+| 2026-12-18 | policy-handbook: `leave-guide` explains only the company's own leave policy text (it stops and offers `policy-draft` if there is none) and never calculates or describes statutory leave from memory. |
+| 2026-12-18 | policy-handbook: `case-notes` records a neutral, sourced chronology and evidence list and never decides: no findings of guilt, credibility judgements, sanctions or outcome, warning or dismissal letters. |
+| 2026-12-18 | policy-handbook: `counsel-flags` spots issues for an employment lawyer (flags, facts, questions, "do not do yet") and turns "is this legal?" into a question for counsel. |
+| 2026-12-18 | policy-handbook: the `policy-handbook-lead` agent always stops after `counsel-flags` until counsel has reviewed or the user explicitly continues, and stops at once on urgent flags. |
 | 2026-12-18 | Write repo files with LF line endings (Python `write_text` on Windows produces CRLF; use bytes or `newline="\n"`). |
 | 2026-12-18 | Subagent `skills:` lists plugin skills as `<plugin>:<skill>` (e.g. `recruiting:job-ad`): exact match in the CLI lookup; the bare name also resolves but loses to a same-named user or project skill. |
 

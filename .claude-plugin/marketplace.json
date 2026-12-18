@@ -61,6 +61,13 @@
       "description": "Offer-to-start skills for startups and SMBs: offer packets, approval tracking, reference checks, pre-start checklists and first-day plans.",
       "category": "hr",
       "tags": ["hr", "offers", "hiring", "pre-boarding", "reference-checks"]
+    },
+    {
+      "name": "policy-handbook",
+      "source": "./plugins/policy-handbook",
+      "description": "Policy and employee relations skills for startups and SMBs: policy drafts, handbook updates, employee leave guides, legal risk flags for counsel and factual case notes.",
+      "category": "hr",
+      "tags": ["hr", "policies", "employee-handbook", "employee-relations", "compliance"]
     }
   ]
 }

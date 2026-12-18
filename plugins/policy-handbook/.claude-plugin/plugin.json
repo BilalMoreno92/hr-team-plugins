@@ -1,0 +1,14 @@
+{
+  "name": "policy-handbook",
+  "displayName": "Policy & Handbook",
+  "version": "0.1.0",
+  "description": "Policy and employee relations skills for startups and SMBs: policy drafts, handbook updates, employee leave guides, legal risk flags for counsel and factual case notes.",
+  "author": {
+    "name": "bilalmoreno92",
+    "url": "https://github.com/bilalmoreno92"
+  },
+  "homepage": "https://github.com/bilalmoreno92/hr-team-plugins",
+  "repository": "https://github.com/bilalmoreno92/hr-team-plugins",
+  "license": "MIT",
+  "keywords": ["hr", "policies", "employee-handbook", "employee-relations", "compliance"]
+}
