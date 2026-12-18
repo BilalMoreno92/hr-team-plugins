@@ -47,6 +47,13 @@
       "description": "Workforce planning skills for startups and SMBs: capacity checks, headcount plans, org charts, people-cost budget notes and headcount approval requests.",
       "category": "hr",
       "tags": ["hr", "workforce-planning", "headcount", "org-design", "budgeting"]
+    },
+    {
+      "name": "people-reporting",
+      "source": "./plugins/people-reporting",
+      "description": "People reporting skills for startups and SMBs: hiring reports, attrition reviews, pulse survey analysis, HR dashboards and the people section of board updates.",
+      "category": "hr",
+      "tags": ["hr", "people-analytics", "hr-metrics", "reporting", "dashboards"]
     }
   ]
 }

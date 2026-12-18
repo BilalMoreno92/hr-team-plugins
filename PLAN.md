@@ -78,13 +78,13 @@ Legend: `[x]` done and validated · `[ ]` pending. Each department closes with i
 - [x] req-builder
 - [x] agent: workforce-planning-lead
 
-### 7. people-reporting
-- [ ] hr-dashboard
-- [ ] hiring-report
-- [ ] attrition-review
-- [ ] pulse-analysis
-- [ ] board-summary
-- [ ] agent: people-reporting-lead
+### 7. people-reporting ✅ (v0.1.0)
+- [x] hr-dashboard
+- [x] hiring-report
+- [x] attrition-review
+- [x] pulse-analysis
+- [x] board-summary
+- [x] agent: people-reporting-lead
 
 ### 8. offers-and-starts
 - [ ] offer-packet
@@ -201,6 +201,11 @@ Legend: `[x]` done and validated · `[ ]` pending. Each department closes with i
 | 2026-12-18 | workforce-planning: `capacity-check` works at team or role level by default, individual only with per-person data the user gives, and is never used to monitor, score or rank people. |
 | 2026-12-18 | workforce-planning: `headcount-plan` covers 12 months by quarter with must/should/could priorities and no costs; an alternative scenario only on request; internal mobility first. |
 | 2026-12-18 | workforce-planning: `req-builder` is one page for one role and hands off to `recruiting:role-brief` with the same field names; backfills never mention the leaver's performance or reasons. |
+| 2026-12-18 | people-reporting: all skills output Markdown tables + metric definitions + commentary (CSV block if the environment allows, charts described in words), never depending on running code. |
+| 2026-12-18 | people-reporting: all skills apply a minimum group size (default 5, editable) to every cut, including figures that would let readers deduce a small group by subtraction. |
+| 2026-12-18 | people-reporting: diversity or other sensitive data is used only when the user provides it already aggregated, with a one-line legal flag; individual special-category data is never requested. |
+| 2026-12-18 | people-reporting: metric definitions (time to hire/fill, attrition, average headcount, eNPS, participation) are shared across `hiring-report`, `attrition-review`, `pulse-analysis`, `hr-dashboard` and `board-summary`; no external benchmarks from memory. |
+| 2026-12-18 | people-reporting: `pulse-analysis` frames drivers as hypotheses, never causal claims, and never tries to identify respondents; it hands off to `employee-comms:survey-summary`. |
 | 2026-12-18 | Write repo files with LF line endings (Python `write_text` on Windows produces CRLF; use bytes or `newline="\n"`). |
 | 2026-12-18 | Subagent `skills:` lists plugin skills as `<plugin>:<skill>` (e.g. `recruiting:job-ad`): exact match in the CLI lookup; the bare name also resolves but loses to a same-named user or project skill. |
 

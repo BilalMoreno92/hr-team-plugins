@@ -1,0 +1,14 @@
+{
+  "name": "people-reporting",
+  "displayName": "People Reporting",
+  "version": "0.1.0",
+  "description": "People reporting skills for startups and SMBs: hiring reports, attrition reviews, pulse survey analysis, HR dashboards and the people section of board updates.",
+  "author": {
+    "name": "bilalmoreno92",
+    "url": "https://github.com/bilalmoreno92"
+  },
+  "homepage": "https://github.com/bilalmoreno92/hr-team-plugins",
+  "repository": "https://github.com/bilalmoreno92/hr-team-plugins",
+  "license": "MIT",
+  "keywords": ["hr", "people-analytics", "hr-metrics", "reporting", "dashboards"]
+}
