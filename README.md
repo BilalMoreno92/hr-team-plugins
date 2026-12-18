@@ -4,13 +4,13 @@
 
 The skills work in **Claude chat, Cowork and Claude Code**. They produce drafts with clear placeholders, use inclusive language, keep employee data to a minimum and flag when you need a lawyer or specialist.
 
-> **Status:** early development. Only `recruiting` → `job-ad` is available today. See [PLAN.md](PLAN.md) for progress.
+> **Status:** early development. The `recruiting` department is complete (5 skills + `recruiting-lead`); the other nine are planned. See [PLAN.md](PLAN.md) for progress.
 
 ## Departments and skills
 
 | # | Plugin | Skills | Status |
 |---|---|---|---|
-| 1 | `recruiting` | `role-brief`, `job-ad`, `sourcing-plan`, `outreach-writer`, `candidate-updates` | In progress (`job-ad` available) |
+| 1 | `recruiting` | `role-brief`, `job-ad`, `sourcing-plan`, `outreach-writer`, `candidate-updates` | Available |
 | 2 | `interviews` | `interview-plan`, `question-bank`, `panel-brief`, `note-cleanup`, `debrief-summary` | Planned |
 | 3 | `onboarding` | `welcome-pack`, `first-week`, `90-day-plan`, `manager-checklist`, `buddy-guide` | Planned |
 | 4 | `employee-comms` | `company-update`, `policy-notice`, `faq-writer`, `change-message`, `survey-summary` | Planned |
@@ -34,7 +34,7 @@ Each department also gets an optional `<department>-lead` subagent once its five
 
 **Option B: upload a single plugin**
 
-1. Get the plugin zip, for example `recruiting-0.1.0.zip`, from the repository's Releases page (when available) or build it yourself (see [Packaging](#packaging)).
+1. Get the plugin zip, for example `recruiting-0.2.0.zip`, from the repository's Releases page (when available) or build it yourself (see [Packaging](#packaging)).
 2. Open **Customize › Plugins › Add › Upload plugin** and select the zip.
 
 Uploaded plugins don't update on their own. Upload the new zip to update.

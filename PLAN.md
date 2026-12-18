@@ -30,13 +30,13 @@ Highest value and lowest legal risk first:
 
 Legend: `[x]` done and validated · `[ ]` pending. Each department closes with its `<department>-lead` subagent, then validation and a commit.
 
-### 1. recruiting
-- [ ] role-brief
+### 1. recruiting ✅ (v0.2.0)
+- [x] role-brief
 - [x] job-ad (pilot, v0.1.0)
-- [ ] sourcing-plan
-- [ ] outreach-writer
-- [ ] candidate-updates
-- [ ] agent: recruiting-lead
+- [x] sourcing-plan
+- [x] outreach-writer
+- [x] candidate-updates
+- [x] agent: recruiting-lead
 
 ### 2. interviews
 - [ ] interview-plan
@@ -175,10 +175,15 @@ Legend: `[x]` done and validated · `[ ]` pending. Each department closes with i
 | 2026-12-18 | `version` only in `plugin.json`, semver, bumped on every plugin change. Plugins are listed in the marketplace only when they validate. |
 | 2026-12-18 | Scripts in Python (standard library only) for cross-platform use. |
 | 2026-12-18 | Each plugin ships its own `README.md`: required by the plugin directory checks, and the zip doesn't include the root README. |
+| 2026-12-18 | Departments are built by parallel sessions, one per skill or agent, in the shared checkout. Descriptions are fixed in the approved proposal so trigger phrases never collide; the parent session integrates, validates and makes one commit per department. |
+| 2026-12-18 | recruiting: `role-brief` returns brief + interview scorecard (reused by `interview-plan`); salary band only as a placeholder. |
+| 2026-12-18 | recruiting: `sourcing-plan` covers channels, Boolean strings and funnel math; conversion rates are editable defaults, never benchmarks. |
+| 2026-12-18 | recruiting: `candidate-updates` rejections are generic by default; 1–2 criteria-based feedback points only on request, with bias check and legal warning. |
+| 2026-12-18 | Subagent `skills:` lists plugin skills as `<plugin>:<skill>` (e.g. `recruiting:job-ad`): exact match in the CLI lookup; the bare name also resolves but loses to a same-named user or project skill. |
 
 ## Open questions
 
-- [ ] **Subagent `skills:` format:** confirm whether plugin skills are listed as `job-ad` or `recruiting:job-ad`. Verify when building `recruiting-lead`.
+- [x] **Subagent `skills:` format:** use `recruiting:job-ad` (see Decisions). Evidence: CLI 2.1.312 lookup order (exact name → agent's plugin + name → any `:name` suffix); the docs only show bare names. Still to confirm in a logged-in run: `claude --debug` should log `Preloaded skill 'recruiting:job-ad'`.
 - [ ] **"+ › Plugins" path in Claude chat:** not confirmed in the docs (the docs mention the `/` menu). Verify in the app and fix the README if needed.
 - [ ] **Plugin icons:** the directory check suggests a square PNG, 512–2048 px (`.claude-plugin/icon.png`). Do we want icons? Optional.
 - [ ] **Distributing zips:** attach zips to GitHub Releases (manual or GitHub Action)? Decide before publishing.

@@ -3,11 +3,11 @@ name: department-lead
 description: Runs multi-step <department> work end to end by chaining the <department> skills, for example <typical long job>. Use when the user wants several <department> deliverables produced in sequence, such as "<real user phrase>". For a single deliverable, use the matching skill directly.
 tools: Read, Write
 skills:
-  - skill-one
-  - skill-two
-  - skill-three
-  - skill-four
-  - skill-five
+  - department:skill-one
+  - department:skill-two
+  - department:skill-three
+  - department:skill-four
+  - department:skill-five
 ---
 
 <!--
@@ -22,9 +22,9 @@ HOW TO USE THIS TEMPLATE (delete this comment block in the real agent)
   tools (minimal; Read/Write only for optional file deliverables), skills
   (preloads the plugin's skills). Do NOT use hooks, mcpServers or
   permissionMode: they are ignored for plugin agents.
-- OPEN QUESTION: confirm the exact name format for plugin skills in the
-  `skills:` list ("job-ad" vs "recruiting:job-ad") with `claude plugin
-  validate` and a real run when building the first agent.
+- skills: list plugin skills with the plugin prefix ("recruiting:job-ad").
+  The bare name also resolves, but loses to a user or project skill with the
+  same name, and a skill that is not found is skipped silently.
 -->
 
 You are the <Department> lead of an HR team. You coordinate the <department> skills to deliver a complete piece of work. You do not add rules, templates or advice beyond what those skills define.
