@@ -33,6 +33,13 @@
       "description": "Internal communications skills for startups and SMBs: company updates, policy notices, employee FAQs and manager Q&As, change announcements and survey result summaries.",
       "category": "hr",
       "tags": ["hr", "internal-comms", "employee-communications", "change-management", "faq"]
+    },
+    {
+      "name": "learning-performance",
+      "source": "./plugins/learning-performance",
+      "description": "Learning and performance skills for startups and SMBs: skills gap analysis, learning paths, goal drafting, performance review preparation and ongoing feedback notes.",
+      "category": "hr",
+      "tags": ["hr", "learning-and-development", "performance-management", "goals", "feedback"]
     }
   ]
 }

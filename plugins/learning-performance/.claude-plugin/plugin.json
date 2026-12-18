@@ -1,0 +1,14 @@
+{
+  "name": "learning-performance",
+  "displayName": "Learning & Performance",
+  "version": "0.1.0",
+  "description": "Learning and performance skills for startups and SMBs: skills gap analysis, learning paths, goal drafting, performance review preparation and ongoing feedback notes.",
+  "author": {
+    "name": "bilalmoreno92",
+    "url": "https://github.com/bilalmoreno92"
+  },
+  "homepage": "https://github.com/bilalmoreno92/hr-team-plugins",
+  "repository": "https://github.com/bilalmoreno92/hr-team-plugins",
+  "license": "MIT",
+  "keywords": ["hr", "learning-and-development", "performance-management", "goals", "feedback"]
+}

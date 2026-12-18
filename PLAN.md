@@ -62,13 +62,13 @@ Legend: `[x]` done and validated · `[ ]` pending. Each department closes with i
 - [x] survey-summary
 - [x] agent: employee-comms-lead
 
-### 5. learning-performance
-- [ ] skills-gap
-- [ ] learning-path
-- [ ] goal-drafter
-- [ ] review-prep
-- [ ] feedback-notes
-- [ ] agent: learning-performance-lead
+### 5. learning-performance ✅ (v0.1.0)
+- [x] skills-gap
+- [x] learning-path
+- [x] goal-drafter
+- [x] review-prep
+- [x] feedback-notes
+- [x] agent: learning-performance-lead
 
 ### 6. workforce-planning
 - [ ] headcount-plan
@@ -191,6 +191,11 @@ Legend: `[x]` done and validated · `[ ]` pending. Each department closes with i
 | 2026-12-18 | employee-comms: `change-message` covers layoffs, restructuring and pay changes only behind a prominent legal-review flag (consultation, notice); it never drafts individual notices, selection criteria or settlement terms. |
 | 2026-12-18 | employee-comms: `survey-summary` never reports groups below a minimum size (default 5, editable), never quotes comments verbatim and keeps disclosures out of the summary. |
 | 2026-12-18 | employee-comms: `faq-writer` = employee FAQ + manager-only Q&A; unanswered questions become `[answer needed from: owner]`, never guesses. |
+| 2026-12-18 | learning-performance: `goal-drafter` writes SMART goals by default and OKRs only when the company uses them: 3–5 performance goals + 1 development goal. |
+| 2026-12-18 | learning-performance: `review-prep` has a manager mode and a self-assessment mode and never proposes a rating, score, ranking or pay outcome. |
+| 2026-12-18 | learning-performance: `feedback-notes` uses situation-behaviour-impact and stops at serious performance, conduct or health issues; no PIPs, warnings or disciplinary notes anywhere in the plugin. |
+| 2026-12-18 | learning-performance: `learning-path` names specific courses, books or providers only when the user gives them or the environment can search and cite a source. |
+| 2026-12-18 | learning-performance: `skills-gap` takes current levels only from given evidence (0–4 scale), ranks skills not people, and keeps individual rows for the person and their manager. |
 | 2026-12-18 | Write repo files with LF line endings (Python `write_text` on Windows produces CRLF; use bytes or `newline="\n"`). |
 | 2026-12-18 | Subagent `skills:` lists plugin skills as `<plugin>:<skill>` (e.g. `recruiting:job-ad`): exact match in the CLI lookup; the bare name also resolves but loses to a same-named user or project skill. |
 

@@ -4,7 +4,7 @@
 
 The skills work in **Claude chat, Cowork and Claude Code**. They produce drafts with clear placeholders, use inclusive language, keep employee data to a minimum and flag when you need a lawyer or specialist.
 
-> **Status:** early development. `recruiting`, `interviews`, `onboarding` and `employee-comms` are complete (5 skills + a `<department>-lead` subagent each); the other six are planned. See [PLAN.md](PLAN.md) for progress.
+> **Status:** early development. `recruiting`, `interviews`, `onboarding`, `employee-comms` and `learning-performance` are complete (5 skills + a `<department>-lead` subagent each); the other five are planned.
 
 ## Departments and skills
 
@@ -14,7 +14,7 @@ The skills work in **Claude chat, Cowork and Claude Code**. They produce drafts 
 | 2 | `interviews` | `interview-plan`, `question-bank`, `panel-brief`, `note-cleanup`, `debrief-summary` | Available |
 | 3 | `onboarding` | `welcome-pack`, `first-week`, `90-day-plan`, `manager-checklist`, `buddy-guide` | Available |
 | 4 | `employee-comms` | `company-update`, `policy-notice`, `faq-writer`, `change-message`, `survey-summary` | Available |
-| 5 | `learning-performance` | `skills-gap`, `learning-path`, `goal-drafter`, `review-prep`, `feedback-notes` | Planned |
+| 5 | `learning-performance` | `skills-gap`, `learning-path`, `goal-drafter`, `review-prep`, `feedback-notes` | Available |
 | 6 | `workforce-planning` | `headcount-plan`, `capacity-check`, `org-mapper`, `budget-note`, `req-builder` | Planned |
 | 7 | `people-reporting` | `hr-dashboard`, `hiring-report`, `attrition-review`, `pulse-analysis`, `board-summary` | Planned |
 | 8 | `offers-and-starts` | `offer-packet`, `approval-tracker`, `reference-prep`, `start-checklist`, `day-one-plan` | Planned |
