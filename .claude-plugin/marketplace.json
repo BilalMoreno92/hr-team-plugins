@@ -26,6 +26,13 @@
       "description": "Onboarding skills for startups and SMBs: welcome packs, first-week agendas, shared 30-60-90 day plans, manager onboarding checklists and buddy guides.",
       "category": "hr",
       "tags": ["hr", "onboarding", "new-hires", "employee-experience", "30-60-90"]
+    },
+    {
+      "name": "employee-comms",
+      "source": "./plugins/employee-comms",
+      "description": "Internal communications skills for startups and SMBs: company updates, policy notices, employee FAQs and manager Q&As, change announcements and survey result summaries.",
+      "category": "hr",
+      "tags": ["hr", "internal-comms", "employee-communications", "change-management", "faq"]
     }
   ]
 }

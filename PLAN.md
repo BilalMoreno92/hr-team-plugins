@@ -54,13 +54,13 @@ Legend: `[x]` done and validated · `[ ]` pending. Each department closes with i
 - [x] buddy-guide
 - [x] agent: onboarding-lead
 
-### 4. employee-comms
-- [ ] company-update
-- [ ] policy-notice
-- [ ] faq-writer
-- [ ] change-message
-- [ ] survey-summary
-- [ ] agent: employee-comms-lead
+### 4. employee-comms ✅ (v0.1.0)
+- [x] company-update
+- [x] policy-notice
+- [x] faq-writer
+- [x] change-message
+- [x] survey-summary
+- [x] agent: employee-comms-lead
 
 ### 5. learning-performance
 - [ ] skills-gap
@@ -187,6 +187,10 @@ Legend: `[x]` done and validated · `[ ]` pending. Each department closes with i
 | 2026-12-18 | onboarding: `90-day-plan` is shared by manager and new hire; probation is handled only when the user mentions it (align dates, one-line warning, no rules). |
 | 2026-12-18 | onboarding: `manager-checklist` covers only the manager's own people actions to day 90; admin, IT, contract and payroll belong to `start-checklist`. |
 | 2026-12-18 | onboarding: `buddy-guide` = guide for the buddy + message introducing the buddy to the new hire. |
+| 2026-12-18 | employee-comms: `company-update` = full all-staff update + short team-chat version; policy or organisational news is flagged and moved to its own skill. |
+| 2026-12-18 | employee-comms: `change-message` covers layoffs, restructuring and pay changes only behind a prominent legal-review flag (consultation, notice); it never drafts individual notices, selection criteria or settlement terms. |
+| 2026-12-18 | employee-comms: `survey-summary` never reports groups below a minimum size (default 5, editable), never quotes comments verbatim and keeps disclosures out of the summary. |
+| 2026-12-18 | employee-comms: `faq-writer` = employee FAQ + manager-only Q&A; unanswered questions become `[answer needed from: owner]`, never guesses. |
 | 2026-12-18 | Write repo files with LF line endings (Python `write_text` on Windows produces CRLF; use bytes or `newline="\n"`). |
 | 2026-12-18 | Subagent `skills:` lists plugin skills as `<plugin>:<skill>` (e.g. `recruiting:job-ad`): exact match in the CLI lookup; the bare name also resolves but loses to a same-named user or project skill. |
 

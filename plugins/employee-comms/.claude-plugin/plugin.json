@@ -1,0 +1,14 @@
+{
+  "name": "employee-comms",
+  "displayName": "Employee Comms",
+  "version": "0.1.0",
+  "description": "Internal communications skills for startups and SMBs: company updates, policy notices, employee FAQs and manager Q&As, change announcements and survey result summaries.",
+  "author": {
+    "name": "bilalmoreno92",
+    "url": "https://github.com/bilalmoreno92"
+  },
+  "homepage": "https://github.com/bilalmoreno92/hr-team-plugins",
+  "repository": "https://github.com/bilalmoreno92/hr-team-plugins",
+  "license": "MIT",
+  "keywords": ["hr", "internal-comms", "employee-communications", "change-management", "faq"]
+}
