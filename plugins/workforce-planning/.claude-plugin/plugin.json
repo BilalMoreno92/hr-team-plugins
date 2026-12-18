@@ -1,0 +1,14 @@
+{
+  "name": "workforce-planning",
+  "displayName": "Workforce Planning",
+  "version": "0.1.0",
+  "description": "Workforce planning skills for startups and SMBs: capacity checks, headcount plans, org charts, people-cost budget notes and headcount approval requests.",
+  "author": {
+    "name": "bilalmoreno92",
+    "url": "https://github.com/bilalmoreno92"
+  },
+  "homepage": "https://github.com/bilalmoreno92/hr-team-plugins",
+  "repository": "https://github.com/bilalmoreno92/hr-team-plugins",
+  "license": "MIT",
+  "keywords": ["hr", "workforce-planning", "headcount", "org-design", "budgeting"]
+}

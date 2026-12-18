@@ -70,13 +70,13 @@ Legend: `[x]` done and validated · `[ ]` pending. Each department closes with i
 - [x] feedback-notes
 - [x] agent: learning-performance-lead
 
-### 6. workforce-planning
-- [ ] headcount-plan
-- [ ] capacity-check
-- [ ] org-mapper
-- [ ] budget-note
-- [ ] req-builder
-- [ ] agent: workforce-planning-lead
+### 6. workforce-planning ✅ (v0.1.0)
+- [x] headcount-plan
+- [x] capacity-check
+- [x] org-mapper
+- [x] budget-note
+- [x] req-builder
+- [x] agent: workforce-planning-lead
 
 ### 7. people-reporting
 - [ ] hr-dashboard
@@ -196,6 +196,11 @@ Legend: `[x]` done and validated · `[ ]` pending. Each department closes with i
 | 2026-12-18 | learning-performance: `feedback-notes` uses situation-behaviour-impact and stops at serious performance, conduct or health issues; no PIPs, warnings or disciplinary notes anywhere in the plugin. |
 | 2026-12-18 | learning-performance: `learning-path` names specific courses, books or providers only when the user gives them or the environment can search and cite a source. |
 | 2026-12-18 | learning-performance: `skills-gap` takes current levels only from given evidence (0–4 scale), ranks skills not people, and keeps individual rows for the person and their manager. |
+| 2026-12-18 | workforce-planning: `budget-note` calculates only with salaries, on-cost rates and FX rates the user provides; missing figures stay as placeholders inside the formulas, never country rates from memory. |
+| 2026-12-18 | workforce-planning: `org-mapper` returns a Markdown tree, a roles table and optional Mermaid code; span-of-control thresholds are editable guidance; future state stays at role level and flags any removed or materially changed role as possible restructuring. |
+| 2026-12-18 | workforce-planning: `capacity-check` works at team or role level by default, individual only with per-person data the user gives, and is never used to monitor, score or rank people. |
+| 2026-12-18 | workforce-planning: `headcount-plan` covers 12 months by quarter with must/should/could priorities and no costs; an alternative scenario only on request; internal mobility first. |
+| 2026-12-18 | workforce-planning: `req-builder` is one page for one role and hands off to `recruiting:role-brief` with the same field names; backfills never mention the leaver's performance or reasons. |
 | 2026-12-18 | Write repo files with LF line endings (Python `write_text` on Windows produces CRLF; use bytes or `newline="\n"`). |
 | 2026-12-18 | Subagent `skills:` lists plugin skills as `<plugin>:<skill>` (e.g. `recruiting:job-ad`): exact match in the CLI lookup; the bare name also resolves but loses to a same-named user or project skill. |
 
