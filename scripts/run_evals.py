@@ -175,7 +175,7 @@ def main() -> int:
     parser.add_argument("--case", help="only cases whose folder name matches this glob")
     parser.add_argument("--runs", type=int, default=3, help="runs per case (default 3)")
     parser.add_argument("--model", default="sonnet", help="model for the runs (default sonnet)")
-    parser.add_argument("--judge-model", default="haiku", help="model for llm graders (default haiku)")
+    parser.add_argument("--judge-model", default="sonnet", help="model for llm graders (default sonnet)")
     parser.add_argument("--concurrency", type=int, default=1, help="parallel runs, 1-8 (default 1)")
     parser.add_argument("--max-cost-usd", type=float, default=10.0,
                         help="cost ceiling per department, shared by both passes (default 10)")

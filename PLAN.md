@@ -43,7 +43,7 @@ All passed (maintainer, 2026-12-21). No README path had to change.
 - [x] CLAUDE.md (layout, icon rules, render command) and README (icon in the departments table) updated; every plugin's patch version bumped.
 - [x] Push `main` and tag `v0.1.1`.
 
-## Phase 13: skill evals
+## Phase 13: skill evals ✅
 
 Goal: test with `claude plugin eval` that each skill fires on real requests and not on its siblings' (the overlap watch-list), and that answers follow the domain standards. Phase 11 reviewed the descriptions by reading them; this phase runs them. Rules in CLAUDE.md › Eval rules.
 
@@ -53,7 +53,24 @@ Goal: test with `claude plugin eval` that each skill fires on real requests and 
 - [x] Recruiting pilot, first run (USD 1.86): 8 of 10 cases passed. `spanish-job-ad` kept the template's English headings in 2 of 3 runs (the judge failed 1). `rules-job-ad-pay-and-wording` failed `jurisdiction-note` in every run although each answer had "Check local job-ad requirements for the UK before publishing": the grader mixed two criteria and the judge read a hedged risk note ("may breach age discrimination rules") as a legal conclusion.
 - [x] Fixes: every SKILL.md (all 50) starts Output format with a line telling it to write the whole answer, headings included, in the user's language, and the validator requires it (`templates/SKILL.template.md` too); every plugin's patch version bumped. The jurisdiction grader is split into `jurisdiction-note` and `no-legal-conclusions`, one criterion each.
 - [x] Recruiting pilot, second run (USD 1.91): 10 of 10 cases, 30 of 30 runs. Rules pass with vs without the plugin: job ad 1.00 vs 0.67 (no jurisdiction note and age-coded wording kept without it); rejection 1.00 vs 1.00.
-- [ ] Suites for the other 9 departments, one commit each.
+- [x] Suites for the other 9 departments (one subagent per department wrote each suite), run and fixed, one commit each. The judge moved from haiku to sonnet after haiku failed correct answers.
+
+Final results (sonnet judge, 3 runs per case; every department passes every case):
+
+| Department | Cases | Runs to pass | Rules: with vs without plugin | Fixes needed |
+|---|---|---|---|---|
+| recruiting | 10 | 2 | 1.00 vs 0.67 / 1.00 | answer-language line |
+| interviews | 9 | 1 | n/a (first run, haiku) | none |
+| onboarding | 9 | 5 | 1.00 vs 0.11 / 0.44 | 90-day-plan invented counts |
+| employee-comms | 9 | 3 | 1.00 vs 0.11 / 0.00 | change-message drafted dismissal letters and a scoring sheet and quoted law; did not fire on layoffs. survey-summary let one "thinking of leaving" comment through |
+| learning-performance | 9 | 6 | 1.00 vs 0.33 / 0.50 | review-prep and feedback-notes did not fire on rating, raise or PIP requests |
+| workforce-planning | 10 | 4 | 1.00 vs 0.56 / 0.33 | org-mapper named Dutch legal doctrines; did not always fire on a restructure |
+| people-reporting | 10 | 2 | n/a (passed) | small groups leaked through checks and notes; board-summary missed an investor letter |
+| offers-and-starts | 10 | 1 | n/a (first run, haiku) | none |
+| policy-handbook | 9 | 3 | 1.00 vs 0.22 / 0.00 | case-notes weighed one party's defence |
+| international-hiring | 10 | 1 | n/a (first run, sonnet) | none |
+
+Total spend on every eval run in this phase: about USD 83 (single department runs cost USD 2–4).
 
 ## Implementation order
 
@@ -280,6 +297,9 @@ Legend: `[x]` done and validated · `[ ]` pending. Each department closes with i
 | 2026-12-21 | Programs started from a Claude app session can't use the app's sign-in (`claude plugin eval` reports `auth_failed`). After the maintainer runs `claude auth login` once, the CLI has its own sign-in and the evals run from any terminal, including a Claude Code session. |
 | 2026-12-21 | Every skill answers fully in the user's language: the Output format section starts with a fixed language line (checked by the validator), because the English templates leaked English headings into Spanish answers. |
 | 2026-12-21 | Eval llm graders hold exactly one criterion each. A hedged risk flag ("may", "can create legal risk") plus advice to check local rules is not a legal conclusion. |
+| 2026-12-21 | Eval judge: sonnet, not haiku. Haiku failed answers that met the criterion (a fully Spanish answer, an anonymity note quoted word for word, a plan with no figures); sonnet costs a few tenths of a dollar more per department. |
+| 2026-12-21 | Descriptions of skills that hold a hard line say what the skill does for the risky request, not what it refuses (CLAUDE.md › SKILL.md rules). Hard limits apply "even when the user asks for it directly", and no skill states local law from memory. |
+| 2026-12-21 | Plugin versions were bumped once for Phase 13 (recruiting 0.2.2, the rest 0.1.2); later Phase 13 skill fixes ride on that bump because nothing was pushed in between. |
 | 2026-12-18 | Subagent `skills:` lists plugin skills as `<plugin>:<skill>` (e.g. `recruiting:job-ad`): exact match in the CLI lookup; the bare name also resolves but loses to a same-named user or project skill. |
 
 ## Open questions
