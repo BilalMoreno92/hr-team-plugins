@@ -1,6 +1,6 @@
 ---
 name: org-mapper
-description: Maps a company's or team's structure from a list of people and roles, an old org chart or planned changes, and returns a Markdown org tree, a roles table with reporting lines and spans of control, optional Mermaid code for a diagram, and a review of gaps, overloaded managers and single points of failure, for the current or a future state. Use when the user asks to draw, update or design an org chart or reporting lines, or says things like "draw our org chart", "map who reports to whom", "show the team structure after the reorg" or "how should we structure the team at 50 people". Not for announcing a structure change (change-message) or deciding which roles to hire (headcount-plan).
+description: Maps a company's or team's structure from a list of people and roles, an old org chart or planned changes, and returns a Markdown org tree, a roles table with reporting lines and spans of control, optional Mermaid code for a diagram, and a review of gaps, overloaded managers and single points of failure, for the current or a future state. Use when the user asks to draw, update or design an org chart or reporting lines, or to plan a new structure that merges or removes roles (it flags possible restructuring for an employment lawyer), or says things like "draw our org chart", "map who reports to whom", "show the team structure after the reorg" or "how should we structure the team at 50 people". Not for announcing a structure change (change-message) or deciding which roles to hire (headcount-plan).
 metadata:
   department: workforce-planning
 ---
@@ -138,7 +138,7 @@ flowchart TD
 
 ## Limits and escalation
 
-- Rules on restructuring, consultation, transfers and changes to employment terms depend on country, contract and any collective agreement. Add one line: "Check consultation, notice and contract rules for [country/region] with an employment lawyer before deciding or announcing." Give no legal conclusions.
+- Rules on restructuring, consultation, transfers and changes to employment terms depend on country, contract and any collective agreement. Add one line: "Check consultation, notice and contract rules for [country/region] with an employment lawyer before deciding or announcing." Give no legal conclusions. Never state local law from memory: no named legal procedures or doctrines, article numbers, thresholds, periods or amounts. Turn each such point into a question for the lawyer, written as `[check with employment lawyer: …]`.
 - Recommend an employment lawyer before any decision or announcement when:
   - a role is removed, merged or materially changed (scope, level, pay, hours or location);
   - people would move to another legal entity or employer (a new entity, an acquisition, outsourcing);
