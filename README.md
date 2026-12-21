@@ -4,7 +4,7 @@
 
 The skills work in **Claude chat, Cowork and Claude Code**. They produce drafts with clear placeholders, use inclusive language, keep employee data to a minimum and flag when you need a lawyer or specialist.
 
-> **Status:** latest release [v0.1.1](https://github.com/bilalmoreno92/hr-team-plugins/releases/latest), which adds plugin icons. All ten departments are available, each with 5 skills and an optional `<department>-lead` subagent (plugins at v0.1.1; `recruiting` v0.2.1). Tested in Claude Code, Claude chat and Cowork. See [PLAN.md](PLAN.md) for open questions.
+> **Status:** latest release [v0.1.2](https://github.com/bilalmoreno92/hr-team-plugins/releases/latest), which adds an eval suite for every department and the skill fixes it led to. All ten departments are available, each with 5 skills and an optional `<department>-lead` subagent (plugins at v0.1.2; `recruiting` v0.2.2). Tested in Claude Code, Claude chat and Cowork, and every skill passes its evals. See [PLAN.md](PLAN.md) for open questions.
 
 ## Departments and skills
 
@@ -34,7 +34,7 @@ Each department also has an optional `<department>-lead` subagent that chains it
 
 **Option B: upload a single plugin**
 
-1. Get the plugin zip, for example `recruiting-0.2.1.zip`, from the [latest release](https://github.com/bilalmoreno92/hr-team-plugins/releases/latest) or build it yourself (see [Packaging](#packaging)).
+1. Get the plugin zip, for example `recruiting-0.2.2.zip`, from the [latest release](https://github.com/bilalmoreno92/hr-team-plugins/releases/latest) or build it yourself (see [Packaging](#packaging)).
 2. Open **Customize › Plugins › Add › Upload plugin** and select the zip.
 
 Uploaded plugins don't update on their own. Upload the new zip to update.
@@ -89,6 +89,7 @@ Requires Python 3.9 or later (standard library only).
 python scripts/validate_all.py               # validate the whole repo
 python scripts/package_plugin.py recruiting  # writes dist/recruiting-<version>.zip
 python scripts/package_plugin.py --all       # every plugin
+python scripts/run_evals.py recruiting       # eval suite in evals/recruiting (signed-in claude CLI; uses your plan)
 ```
 
 **Releases:** pushing a tag such as `v0.1.0` runs [`.github/workflows/release.yml`](.github/workflows/release.yml), which validates the repo, builds every plugin zip and attaches them to a GitHub Release.
@@ -101,7 +102,7 @@ Contributions are welcome. Read [CLAUDE.md](CLAUDE.md) for the conventions and u
 2. Every skill must work standalone in chat, Cowork and Claude Code, with no dependency on a subagent or Claude Code-only tools.
 3. Use only portable frontmatter keys (`name`, `description`, `metadata`) and write in English.
 4. Bump `version` in the plugin's `plugin.json`.
-5. Run `python scripts/validate_all.py` and make sure it passes.
+5. Run `python scripts/validate_all.py` and make sure it passes. If you changed a skill, run that department's evals with `python scripts/run_evals.py <department>`.
 
 ## Disclaimer
 
