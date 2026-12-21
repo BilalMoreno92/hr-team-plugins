@@ -1,0 +1,48 @@
+# Builds the plugin zips for "Upload plugin" and attaches them to a GitHub Release.
+# Trigger: push a tag such as v0.1.0 (git tag v0.1.0 && git push origin v0.1.0).
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      # Optional: lets validate_all.py also run `claude plugin validate` (no sign-in needed).
+      - name: Install Claude Code CLI
+        run: npm install -g @anthropic-ai/claude-code || echo "::warning::Claude Code CLI not installed; skipping claude plugin validate"
+
+      - name: Validate
+        run: |
+          if command -v claude >/dev/null; then
+            python scripts/validate_all.py --strict
+          else
+            python scripts/validate_all.py --strict --no-cli
+          fi
+
+      - name: Package plugins
+        run: python scripts/package_plugin.py --all
+
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/*.zip \
+            --verify-tag \
+            --title "hr-team $GITHUB_REF_NAME" \
+            --generate-notes

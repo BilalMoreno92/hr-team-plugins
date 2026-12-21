@@ -2,7 +2,7 @@
 """Validate the whole hr-team marketplace.
 
 Runs project-specific checks (naming, portable SKILL.md frontmatter, marketplace
-consistency, description overlap) and then `claude plugin validate` on the
+consistency, description overlap, cross-skill references) and then `claude plugin validate` on the
 marketplace root and on every plugin, if the Claude Code CLI is installed.
 
 Usage:
@@ -243,6 +243,42 @@ def check_plugin(report: Report, entry: dict, phrases: dict[str, str], descripti
             check_agent(report, agent)
 
 
+def check_references(report: Report, plugin_dirs: list[Path]) -> None:
+    """Every `<plugin>:<name>` mention must point to an existing skill or agent.
+
+    Scans SKILL.md, agent files and plugin READMEs, plus the root README and
+    PLAN.md. Also checks that each agent preloads exactly its department's skills.
+    """
+    known: dict[str, set[str]] = {}
+    for plugin_dir in plugin_dirs:
+        names = {p.name for p in (plugin_dir / "skills").iterdir() if p.is_dir()} if (plugin_dir / "skills").is_dir() else set()
+        names |= {a.stem for a in (plugin_dir / "agents").glob("*.md")} if (plugin_dir / "agents").is_dir() else set()
+        known[plugin_dir.name] = names
+    if not known:
+        return
+    ref = re.compile(r"(?<![\w.-])(" + "|".join(map(re.escape, sorted(known, key=len, reverse=True))) + r"):([a-z0-9][a-z0-9-]*)")
+    files = [ROOT / "README.md", ROOT / "PLAN.md"]
+    for plugin_dir in plugin_dirs:
+        files += sorted(plugin_dir.rglob("*.md"))
+    for path in files:
+        if not path.is_file():
+            continue
+        for lineno, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            for plugin, name in ref.findall(line):
+                if name not in known[plugin]:
+                    report.error(f"{rel(path)}:{lineno}", f"'{plugin}:{name}' is not a skill or agent of plugin '{plugin}'")
+
+    for plugin_dir in plugin_dirs:
+        skills = {p.name for p in (plugin_dir / "skills").iterdir() if p.is_dir()} if (plugin_dir / "skills").is_dir() else set()
+        for agent in sorted((plugin_dir / "agents").glob("*.md")) if (plugin_dir / "agents").is_dir() else []:
+            fields, _ = parse_frontmatter(agent.read_text(encoding="utf-8"))
+            listed = re.findall(r"^\s*-\s*(\S+)\s*$", (fields or {}).get("skills", ""), re.M)
+            expected = {f"{plugin_dir.name}:{s}" for s in skills}
+            if set(listed) != expected:
+                missing, extra = sorted(expected - set(listed)), sorted(set(listed) - expected)
+                report.error(rel(agent), f"skills preload must list the department's skills as <plugin>:<skill>; missing {missing}, unexpected {extra}")
+
+
 def run_cli(report: Report, targets: list[Path], strict: bool) -> None:
     claude = shutil.which("claude")
     if not claude:
@@ -302,6 +338,8 @@ def main() -> int:
         for p in sorted(plugins_root.iterdir()):
             if p.is_dir() and p.name not in listed:
                 report.warn(rel(p), "plugin folder is not listed in marketplace.json")
+
+    check_references(report, plugin_dirs)
 
     print(f"Project checks: {len(entries)} plugin(s), {len(descriptions)} skill(s)")
     if not args.no_cli:

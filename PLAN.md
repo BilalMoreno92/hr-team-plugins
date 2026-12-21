@@ -13,7 +13,27 @@ Conventions are in [CLAUDE.md](CLAUDE.md). Each phase follows the cycle: analyse
 
 ## Phases 1–10: departments ✅
 
-All ten departments are built, validated (`validate_all.py --strict`) and listed in the marketplace, one commit per department. Departments 5–10 were built with one session or subagent per skill or agent, after all their questions were asked up front (2026-12-18). Still open: a live test of the `<department>-lead` subagents and the open questions below.
+All ten departments are built, validated (`validate_all.py --strict`) and listed in the marketplace, one commit per department. Departments 5–10 were built with one session or subagent per skill or agent, after all their questions were asked up front (2026-12-18).
+
+## Phase 11: release readiness (v0.1.0)
+
+- [x] Cross-department review: all 50 descriptions read side by side against the overlap watch-list; no description changes needed. All 49 links in the dependency map checked (each consumer skill names its producer); the `req-builder` → `role-brief` fields and the 1–4 rating scale match.
+- [x] `validate_all.py` now checks that every `<plugin>:<skill>` or `/<plugin>:<skill>` reference in skills, agents, READMEs and PLAN.md exists, and that each agent preloads exactly its department's skills.
+- [x] Live test in Claude Code (2.1.352, 2026-12-21): all 10 `<department>-lead` agents run as subagents; each quoted the first step of its 5 skills word for word with no tool use (50/50 preloaded), picked the right first skill and asked at most 4 questions.
+- [x] Release workflow: `.github/workflows/release.yml` validates, builds every zip and attaches them to a GitHub Release when a `v*` tag is pushed.
+- [x] README: status, release links and release process.
+- [x] Push `main` and tag `v0.1.0`.
+
+### Manual checks in the Claude app (maintainer)
+
+Record the result next to each item; the README is fixed afterwards in its own commit.
+
+- [ ] **Add marketplace:** Customize › Plugins › Add › Add marketplace with `bilalmoreno92/hr-team-plugins`; all 10 departments are listed and install.
+- [ ] **Upload plugin:** upload one zip from the v0.1.0 release (for example `recruiting-0.2.0.zip`); it installs without errors.
+- [ ] **Skill menu in chat:** typing `/` shows the skills with their plugin name; one skill runs end to end (for example `job-ad`).
+- [ ] **"+ › Plugins" path:** does the **+** menu in the message box show a Plugins entry? If not, remove it from the README.
+- [ ] **Free plan:** can a free account add the marketplace or upload a plugin? Note the exact result.
+- [ ] **Cowork:** one `<department>-lead` agent runs and chains at least two skills.
 
 ## Implementation order
 
@@ -228,13 +248,16 @@ Legend: `[x]` done and validated · `[ ]` pending. Each department closes with i
 | 2026-12-18 | international-hiring: `start-dependencies` tracks only cross-border blockers and gives no start date while a critical lead time is unknown; once blockers clear it hands off to `offers-and-starts:start-checklist`; it also takes the start-date blockers of a relocation. |
 | 2026-12-18 | international-hiring: the `international-hiring-lead` agent always stops after `counsel-brief` until counsel answers or the user explicitly continues, and stops at once on urgent flags (work without permission, refused or expiring permits, sanctions, permanent establishment). |
 | 2026-12-18 | Write repo files with LF line endings (Python `write_text` on Windows produces CRLF; use bytes or `newline="\n"`). |
+| 2026-12-21 | Releases: pushing a `v*` tag runs `.github/workflows/release.yml`, which validates, builds every plugin zip and attaches them to a GitHub Release. The tag is the marketplace release number; plugin versions stay independent in `plugin.json` (0.x for now). |
+| 2026-12-21 | First release `v0.1.0`. Plugin icons and the `hr-team-all` bundle are deferred. |
+| 2026-12-21 | Claude app checks (marketplace, upload, `/` menu, "+ › Plugins", free plan, Cowork) are done by the maintainer from a checklist in PLAN.md; README fixes follow in their own commit. |
 | 2026-12-18 | Subagent `skills:` lists plugin skills as `<plugin>:<skill>` (e.g. `recruiting:job-ad`): exact match in the CLI lookup; the bare name also resolves but loses to a same-named user or project skill. |
 
 ## Open questions
 
-- [x] **Subagent `skills:` format:** use `recruiting:job-ad` (see Decisions). Evidence: CLI 2.1.312 lookup order (exact name → agent's plugin + name → any `:name` suffix); the docs only show bare names. Still to confirm in a logged-in run: `claude --debug` should log `Preloaded skill 'recruiting:job-ad'`.
-- [ ] **"+ › Plugins" path in Claude chat:** not confirmed in the docs (the docs mention the `/` menu). Verify in the app and fix the README if needed.
-- [ ] **Plugin icons:** the directory check suggests a square PNG, 512–2048 px (`.claude-plugin/icon.png`). Do we want icons? Optional.
-- [ ] **Distributing zips:** attach zips to GitHub Releases (manual or GitHub Action)? Decide before publishing.
-- [ ] **"All departments" bundle:** an optional `hr-team-all` meta-plugin using `dependencies`? Check support in the Claude app first.
-- [ ] **Free plan:** the docs list custom skill uploads for paid plans with code execution enabled. Document the exact availability once tested.
+- [x] **Subagent `skills:` format:** use `recruiting:job-ad` (see Decisions). Confirmed by the Phase 11 live test: every agent had its five `<plugin>:<skill>` skills preloaded. (Checked through app subagents; a headless `claude --debug` run could not sign in from the app session.)
+- [ ] **"+ › Plugins" path in Claude chat:** in the Phase 11 manual checks.
+- [ ] **Plugin icons:** deferred (2026-12-21). The directory check suggests a square PNG, 512–2048 px (`.claude-plugin/icon.png`).
+- [x] **Distributing zips:** GitHub Action on tag (see Decisions).
+- [ ] **"All departments" bundle:** deferred (2026-12-21) until `dependencies` support in the Claude app is confirmed.
+- [ ] **Free plan:** in the Phase 11 manual checks.

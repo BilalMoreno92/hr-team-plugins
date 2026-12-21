@@ -4,7 +4,7 @@
 
 The skills work in **Claude chat, Cowork and Claude Code**. They produce drafts with clear placeholders, use inclusive language, keep employee data to a minimum and flag when you need a lawyer or specialist.
 
-> **Status:** all ten departments are available, each with 5 skills and an optional `<department>-lead` subagent (v0.1.0; `recruiting` v0.2.0). Early release: the subagents have not yet been tested in a live Cowork or Claude Code run. See [PLAN.md](PLAN.md) for open questions.
+> **Status:** first release, [v0.1.0](https://github.com/bilalmoreno92/hr-team-plugins/releases/latest). All ten departments are available, each with 5 skills and an optional `<department>-lead` subagent (plugins at v0.1.0; `recruiting` v0.2.0). The subagents have been tested in Claude Code; Cowork and the Claude app checks are still open. See [PLAN.md](PLAN.md) for open questions.
 
 ## Departments and skills
 
@@ -21,7 +21,7 @@ The skills work in **Claude chat, Cowork and Claude Code**. They produce drafts 
 | 9 | `policy-handbook` | `policy-draft`, `handbook-update`, `leave-guide`, `counsel-flags`, `case-notes` | Available |
 | 10 | `international-hiring` | `location-brief`, `start-dependencies`, `relocation-plan`, `visa-questions`, `counsel-brief` | Available |
 
-Each department also gets an optional `<department>-lead` subagent once its five skills are done.
+Each department also has an optional `<department>-lead` subagent that chains its five skills.
 
 ## Install in the Claude app (web or desktop: chat and Cowork)
 
@@ -34,7 +34,7 @@ Each department also gets an optional `<department>-lead` subagent once its five
 
 **Option B: upload a single plugin**
 
-1. Get the plugin zip, for example `recruiting-0.2.0.zip`, from the repository's Releases page (when available) or build it yourself (see [Packaging](#packaging)).
+1. Get the plugin zip, for example `recruiting-0.2.0.zip`, from the [latest release](https://github.com/bilalmoreno92/hr-team-plugins/releases/latest) or build it yourself (see [Packaging](#packaging)).
 2. Open **Customize › Plugins › Add › Upload plugin** and select the zip.
 
 Uploaded plugins don't update on their own. Upload the new zip to update.
@@ -90,6 +90,8 @@ python scripts/validate_all.py               # validate the whole repo
 python scripts/package_plugin.py recruiting  # writes dist/recruiting-<version>.zip
 python scripts/package_plugin.py --all       # every plugin
 ```
+
+**Releases:** pushing a tag such as `v0.1.0` runs [`.github/workflows/release.yml`](.github/workflows/release.yml), which validates the repo, builds every plugin zip and attaches them to a GitHub Release.
 
 ## Contributing
 
