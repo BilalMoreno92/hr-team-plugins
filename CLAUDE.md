@@ -9,10 +9,12 @@ Public Claude plugin marketplace (`hr-team`, repo `bilalmoreno92/hr-team-plugins
 ```
 .claude-plugin/marketplace.json     # the marketplace: name "hr-team", lists finished plugins only
 plugins/<department>/
-  .claude-plugin/plugin.json        # only plugin.json goes inside .claude-plugin/
+  .claude-plugin/plugin.json        # only plugin.json and icon.png go inside .claude-plugin/
+  .claude-plugin/icon.png           # 1024 px icon rendered from icons/<department>.svg
   README.md                         # required by the plugin directory checks; shipped inside the zip
   skills/<skill>/SKILL.md           # 5 skills: the core of the project
   agents/<department>-lead.md       # 1 optional orchestrator, added when the 5 skills exist
+icons/<department>.svg              # icon sources (not shipped in the zips)
 templates/SKILL.template.md         # mandatory starting point for every skill
 templates/AGENT.template.md         # mandatory starting point for every subagent
 scripts/validate_all.py             # full validation (project checks + claude plugin validate)
@@ -64,6 +66,13 @@ Start from [templates/AGENT.template.md](templates/AGENT.template.md).
 - **Don't use** `hooks`, `mcpServers`, `permissionMode` or `initialPrompt`: they're ignored for plugin agents.
 - **Body:** role, which skills it runs and in what order, when to stop and ask the user (scope, after each deliverable, any legal flag, any missing information), and the output format.
 
+## Plugin icons
+
+- Every plugin ships `.claude-plugin/icon.png`: a square PNG, 512–2048 px (we use 1024), under 2 MB, with no `icon` key in `plugin.json`. The validator fails without it.
+- The source is `icons/<department>.svg`: a rounded square in the department's colour with one simple white pictogram. Use a dark colour, so the white has at least 4.5:1 contrast, and keep the pictogram legible at 32 px.
+- Edit the SVG, then render the PNG again (see Commands). Don't edit the PNG by hand.
+- The plugin directory takes a plugin's icon only once, the first time the plugin is saved or submitted in the developer portal. Settle the icon before submitting.
+
 ## Versioning
 
 - `version` lives **only** in each `plugin.json` (semver, starting at `0.1.0`). Never put it in the marketplace entry.
@@ -95,6 +104,12 @@ claude plugin validate .                    # marketplace only
 claude plugin validate plugins/<department> # one plugin
 python scripts/package_plugin.py <department>   # dist/<department>-<version>.zip
 python scripts/package_plugin.py --all
+
+# Render one icon from its SVG with headless Edge or Chrome (absolute paths; 1024 px, transparent corners).
+# Run one render at a time: the browser returns before the PNG is written.
+msedge --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=1 \
+  --default-background-color=00000000 --window-size=1024,1024 \
+  --screenshot=<repo>/plugins/<department>/.claude-plugin/icon.png file:///<repo>/icons/<department>.svg
 
 # Local end-to-end test in Claude Code
 claude plugin marketplace add ./

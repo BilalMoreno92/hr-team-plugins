@@ -2,7 +2,7 @@
 """Validate the whole hr-team marketplace.
 
 Runs project-specific checks (naming, portable SKILL.md frontmatter, marketplace
-consistency, description overlap, cross-skill references) and then `claude plugin validate` on the
+consistency, plugin icons, description overlap, cross-skill references) and then `claude plugin validate` on the
 marketplace root and on every plugin, if the Claude Code CLI is installed.
 
 Usage:
@@ -18,6 +18,7 @@ import argparse
 import json
 import re
 import shutil
+import struct
 import subprocess
 import sys
 from pathlib import Path
@@ -34,6 +35,12 @@ MAX_SKILL_NAME = 64
 MAX_DESCRIPTION = 1024
 MAX_BODY_LINES = 500
 SOFT_BODY_LINES = 150
+# Plugin icon: .claude-plugin/icon.png, as the plugin directory checks expect.
+ALLOWED_MANIFEST_DIR = {"plugin.json", "icon.png"}
+PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
+ICON_MIN_PX = 512
+ICON_MAX_PX = 2048
+ICON_MAX_BYTES = 2 * 1024 * 1024
 
 
 class Report:
@@ -183,6 +190,27 @@ def check_agent(report: Report, agent_file: Path) -> None:
         report.error(where, "template instructions were left in the agent")
 
 
+def check_icon(report: Report, plugin_dir: Path, plugin_name: str) -> None:
+    """Each plugin needs .claude-plugin/icon.png (square PNG, 512-2048 px, < 2 MB) and its SVG source."""
+    icon = plugin_dir / ".claude-plugin" / "icon.png"
+    where = rel(icon)
+    if not icon.is_file():
+        report.error(where, f"missing icon (render it from icons/{plugin_name}.svg)")
+    else:
+        head = icon.read_bytes()[:24]
+        if len(head) < 24 or head[:8] != PNG_SIGNATURE or head[12:16] != b"IHDR":
+            report.error(where, "not a valid PNG file")
+        else:
+            width, height = struct.unpack(">II", head[16:24])
+            if width != height or not ICON_MIN_PX <= width <= ICON_MAX_PX:
+                report.error(where, f"must be square, {ICON_MIN_PX}-{ICON_MAX_PX} px; found {width}x{height}")
+        if icon.stat().st_size >= ICON_MAX_BYTES:
+            report.error(where, f"must be under 2 MB; found {icon.stat().st_size} bytes")
+    source = ROOT / "icons" / f"{plugin_name}.svg"
+    if not source.is_file():
+        report.error(rel(plugin_dir), f"missing icon source icons/{plugin_name}.svg")
+
+
 def check_plugin(report: Report, entry: dict, phrases: dict[str, str], descriptions: dict[str, str]) -> None:
     entry_name = entry.get("name", "")
     where = f"marketplace entry '{entry_name}'"
@@ -217,9 +245,10 @@ def check_plugin(report: Report, entry: dict, phrases: dict[str, str], descripti
         if not data.get(field):
             report.warn(rel(manifest), f"missing '{field}'")
 
-    extra = [p.name for p in (plugin_dir / ".claude-plugin").iterdir() if p.name != "plugin.json"]
+    extra = [p.name for p in (plugin_dir / ".claude-plugin").iterdir() if p.name not in ALLOWED_MANIFEST_DIR]
     if extra:
-        report.error(rel(plugin_dir / ".claude-plugin"), f"only plugin.json belongs here, found {extra}")
+        report.error(rel(plugin_dir / ".claude-plugin"), f"only plugin.json and icon.png belong here, found {extra}")
+    check_icon(report, plugin_dir, entry_name)
     if (plugin_dir / "bin").exists():
         report.error(rel(plugin_dir), "top-level bin/ is not allowed (breaks Claude chat and Cowork install)")
     if (plugin_dir / "hooks").exists():

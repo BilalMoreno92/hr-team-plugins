@@ -4,22 +4,22 @@
 
 The skills work in **Claude chat, Cowork and Claude Code**. They produce drafts with clear placeholders, use inclusive language, keep employee data to a minimum and flag when you need a lawyer or specialist.
 
-> **Status:** first release, [v0.1.0](https://github.com/bilalmoreno92/hr-team-plugins/releases/latest). All ten departments are available, each with 5 skills and an optional `<department>-lead` subagent (plugins at v0.1.0; `recruiting` v0.2.0). Tested in Claude Code, Claude chat and Cowork. See [PLAN.md](PLAN.md) for open questions.
+> **Status:** latest release [v0.1.1](https://github.com/bilalmoreno92/hr-team-plugins/releases/latest), which adds plugin icons. All ten departments are available, each with 5 skills and an optional `<department>-lead` subagent (plugins at v0.1.1; `recruiting` v0.2.1). Tested in Claude Code, Claude chat and Cowork. See [PLAN.md](PLAN.md) for open questions.
 
 ## Departments and skills
 
 | # | Plugin | Skills | Status |
 |---|---|---|---|
-| 1 | `recruiting` | `role-brief`, `job-ad`, `sourcing-plan`, `outreach-writer`, `candidate-updates` | Available |
-| 2 | `interviews` | `interview-plan`, `question-bank`, `panel-brief`, `note-cleanup`, `debrief-summary` | Available |
-| 3 | `onboarding` | `welcome-pack`, `first-week`, `90-day-plan`, `manager-checklist`, `buddy-guide` | Available |
-| 4 | `employee-comms` | `company-update`, `policy-notice`, `faq-writer`, `change-message`, `survey-summary` | Available |
-| 5 | `learning-performance` | `skills-gap`, `learning-path`, `goal-drafter`, `review-prep`, `feedback-notes` | Available |
-| 6 | `workforce-planning` | `headcount-plan`, `capacity-check`, `org-mapper`, `budget-note`, `req-builder` | Available |
-| 7 | `people-reporting` | `hr-dashboard`, `hiring-report`, `attrition-review`, `pulse-analysis`, `board-summary` | Available |
-| 8 | `offers-and-starts` | `offer-packet`, `approval-tracker`, `reference-prep`, `start-checklist`, `day-one-plan` | Available |
-| 9 | `policy-handbook` | `policy-draft`, `handbook-update`, `leave-guide`, `counsel-flags`, `case-notes` | Available |
-| 10 | `international-hiring` | `location-brief`, `start-dependencies`, `relocation-plan`, `visa-questions`, `counsel-brief` | Available |
+| 1 | <img src="plugins/recruiting/.claude-plugin/icon.png" width="32" alt=""> `recruiting` | `role-brief`, `job-ad`, `sourcing-plan`, `outreach-writer`, `candidate-updates` | Available |
+| 2 | <img src="plugins/interviews/.claude-plugin/icon.png" width="32" alt=""> `interviews` | `interview-plan`, `question-bank`, `panel-brief`, `note-cleanup`, `debrief-summary` | Available |
+| 3 | <img src="plugins/onboarding/.claude-plugin/icon.png" width="32" alt=""> `onboarding` | `welcome-pack`, `first-week`, `90-day-plan`, `manager-checklist`, `buddy-guide` | Available |
+| 4 | <img src="plugins/employee-comms/.claude-plugin/icon.png" width="32" alt=""> `employee-comms` | `company-update`, `policy-notice`, `faq-writer`, `change-message`, `survey-summary` | Available |
+| 5 | <img src="plugins/learning-performance/.claude-plugin/icon.png" width="32" alt=""> `learning-performance` | `skills-gap`, `learning-path`, `goal-drafter`, `review-prep`, `feedback-notes` | Available |
+| 6 | <img src="plugins/workforce-planning/.claude-plugin/icon.png" width="32" alt=""> `workforce-planning` | `headcount-plan`, `capacity-check`, `org-mapper`, `budget-note`, `req-builder` | Available |
+| 7 | <img src="plugins/people-reporting/.claude-plugin/icon.png" width="32" alt=""> `people-reporting` | `hr-dashboard`, `hiring-report`, `attrition-review`, `pulse-analysis`, `board-summary` | Available |
+| 8 | <img src="plugins/offers-and-starts/.claude-plugin/icon.png" width="32" alt=""> `offers-and-starts` | `offer-packet`, `approval-tracker`, `reference-prep`, `start-checklist`, `day-one-plan` | Available |
+| 9 | <img src="plugins/policy-handbook/.claude-plugin/icon.png" width="32" alt=""> `policy-handbook` | `policy-draft`, `handbook-update`, `leave-guide`, `counsel-flags`, `case-notes` | Available |
+| 10 | <img src="plugins/international-hiring/.claude-plugin/icon.png" width="32" alt=""> `international-hiring` | `location-brief`, `start-dependencies`, `relocation-plan`, `visa-questions`, `counsel-brief` | Available |
 
 Each department also has an optional `<department>-lead` subagent that chains its five skills.
 
@@ -34,7 +34,7 @@ Each department also has an optional `<department>-lead` subagent that chains it
 
 **Option B: upload a single plugin**
 
-1. Get the plugin zip, for example `recruiting-0.2.0.zip`, from the [latest release](https://github.com/bilalmoreno92/hr-team-plugins/releases/latest) or build it yourself (see [Packaging](#packaging)).
+1. Get the plugin zip, for example `recruiting-0.2.1.zip`, from the [latest release](https://github.com/bilalmoreno92/hr-team-plugins/releases/latest) or build it yourself (see [Packaging](#packaging)).
 2. Open **Customize › Plugins › Add › Upload plugin** and select the zip.
 
 Uploaded plugins don't update on their own. Upload the new zip to update.

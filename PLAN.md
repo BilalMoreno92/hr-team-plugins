@@ -35,6 +35,14 @@ All passed (maintainer, 2026-12-21). No README path had to change.
 - [x] **Free plan:** a free account can add the marketplace and upload a plugin.
 - [x] **Cowork:** `recruiting-lead` ran, confirmed scope, stopped after the role brief and continued to the job ad.
 
+## Phase 12: plugin icons (v0.1.1)
+
+- [x] One icon per department: a rounded square in the department's colour with a white pictogram (recruiting: magnifier with a person; interviews: speech bubbles; onboarding: entry door; employee-comms: megaphone; learning-performance: steps with a star; workforce-planning: org chart; people-reporting: bar chart; offers-and-starts: envelope with a check; policy-handbook: open book; international-hiring: globe). Every colour has at least 4.5:1 contrast with white.
+- [x] SVG sources in `icons/<department>.svg`; 1024 px PNGs with transparent corners in `plugins/<department>/.claude-plugin/icon.png`, rendered with headless Edge.
+- [x] `validate_all.py` allows `icon.png` in `.claude-plugin/` and fails if a plugin has no icon, if the icon is not a square PNG of 512–2048 px under 2 MB, or if its SVG source is missing.
+- [x] CLAUDE.md (layout, icon rules, render command) and README (icon in the departments table) updated; every plugin's patch version bumped.
+- [x] Push `main` and tag `v0.1.1`.
+
 ## Implementation order
 
 Highest value and lowest legal risk first:
@@ -251,13 +259,16 @@ Legend: `[x]` done and validated · `[ ]` pending. Each department closes with i
 | 2026-12-21 | Releases: pushing a `v*` tag runs `.github/workflows/release.yml`, which validates, builds every plugin zip and attaches them to a GitHub Release. The tag is the marketplace release number; plugin versions stay independent in `plugin.json` (0.x for now). |
 | 2026-12-21 | First release `v0.1.0`. Plugin icons and the `hr-team-all` bundle are deferred. |
 | 2026-12-21 | Claude app checks (marketplace, upload, `/` menu, "+ › Plugins", free plan, Cowork) are done by the maintainer from a checklist in PLAN.md; README fixes follow in their own commit. |
+| 2026-12-21 | Plugin icons: `.claude-plugin/icon.png` in every plugin (auto-detected, no `icon` key in `plugin.json`); 1024 px PNG from an SVG source in `icons/`. A coherent set: same rounded square, one colour and one white pictogram per department. The validator requires the icon and its source. |
+| 2026-12-21 | Icons are rendered with headless Edge or Chrome, not resvg: npm's security policy here blocks resvg's native binary. No image dependency is added to the repo. |
+| 2026-12-21 | The plugin directory takes an icon only once, the first time a plugin is saved or submitted in the developer portal: settle the icon before submitting a plugin. |
 | 2026-12-18 | Subagent `skills:` lists plugin skills as `<plugin>:<skill>` (e.g. `recruiting:job-ad`): exact match in the CLI lookup; the bare name also resolves but loses to a same-named user or project skill. |
 
 ## Open questions
 
 - [x] **Subagent `skills:` format:** use `recruiting:job-ad` (see Decisions). Confirmed by the Phase 11 live test: every agent had its five `<plugin>:<skill>` skills preloaded. (Checked through app subagents; a headless `claude --debug` run could not sign in from the app session.)
 - [x] **"+ › Plugins" path in Claude chat:** confirmed in the app (Phase 11 manual checks).
-- [ ] **Plugin icons:** deferred (2026-12-21). The directory check suggests a square PNG, 512–2048 px (`.claude-plugin/icon.png`).
+- [x] **Plugin icons:** done in Phase 12 (see Decisions).
 - [x] **Distributing zips:** GitHub Action on tag (see Decisions).
 - [ ] **"All departments" bundle:** deferred (2026-12-21) until `dependencies` support in the Claude app is confirmed.
 - [x] **Free plan:** adding the marketplace and uploading a plugin work on a free account (Phase 11 manual checks); Cowork still needs a paid plan.
