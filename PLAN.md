@@ -26,14 +26,14 @@ All ten departments are built, validated (`validate_all.py --strict`) and listed
 
 ### Manual checks in the Claude app (maintainer)
 
-Record the result next to each item; the README is fixed afterwards in its own commit.
+All passed (maintainer, 2026-12-21). No README path had to change.
 
-- [ ] **Add marketplace:** Customize › Plugins › Add › Add marketplace with `bilalmoreno92/hr-team-plugins`; all 10 departments are listed and install.
-- [ ] **Upload plugin:** upload one zip from the v0.1.0 release (for example `recruiting-0.2.0.zip`); it installs without errors.
-- [ ] **Skill menu in chat:** typing `/` shows the skills with their plugin name; one skill runs end to end (for example `job-ad`).
-- [ ] **"+ › Plugins" path:** does the **+** menu in the message box show a Plugins entry? If not, remove it from the README.
-- [ ] **Free plan:** can a free account add the marketplace or upload a plugin? Note the exact result.
-- [ ] **Cowork:** one `<department>-lead` agent runs and chains at least two skills.
+- [x] **Add marketplace:** Customize › Plugins › Add › Add marketplace with `bilalmoreno92/hr-team-plugins`; all 10 departments are listed and install.
+- [x] **Upload plugin:** upload one zip from the v0.1.0 release (for example `recruiting-0.2.0.zip`); it installs without errors.
+- [x] **Skill menu in chat:** typing `/` shows the skills with their plugin name; one skill runs end to end (for example `job-ad`).
+- [x] **"+ › Plugins" path:** the **+** menu in the message box shows a Plugins entry; the README stays as is.
+- [x] **Free plan:** a free account can add the marketplace and upload a plugin.
+- [x] **Cowork:** `recruiting-lead` ran, confirmed scope, stopped after the role brief and continued to the job ad.
 
 ## Implementation order
 
@@ -256,8 +256,8 @@ Legend: `[x]` done and validated · `[ ]` pending. Each department closes with i
 ## Open questions
 
 - [x] **Subagent `skills:` format:** use `recruiting:job-ad` (see Decisions). Confirmed by the Phase 11 live test: every agent had its five `<plugin>:<skill>` skills preloaded. (Checked through app subagents; a headless `claude --debug` run could not sign in from the app session.)
-- [ ] **"+ › Plugins" path in Claude chat:** in the Phase 11 manual checks.
+- [x] **"+ › Plugins" path in Claude chat:** confirmed in the app (Phase 11 manual checks).
 - [ ] **Plugin icons:** deferred (2026-12-21). The directory check suggests a square PNG, 512–2048 px (`.claude-plugin/icon.png`).
 - [x] **Distributing zips:** GitHub Action on tag (see Decisions).
 - [ ] **"All departments" bundle:** deferred (2026-12-21) until `dependencies` support in the Claude app is confirmed.
-- [ ] **Free plan:** in the Phase 11 manual checks.
+- [x] **Free plan:** adding the marketplace and uploading a plugin work on a free account (Phase 11 manual checks); Cowork still needs a paid plan.

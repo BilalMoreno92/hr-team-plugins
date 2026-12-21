@@ -4,7 +4,7 @@
 
 The skills work in **Claude chat, Cowork and Claude Code**. They produce drafts with clear placeholders, use inclusive language, keep employee data to a minimum and flag when you need a lawyer or specialist.
 
-> **Status:** first release, [v0.1.0](https://github.com/bilalmoreno92/hr-team-plugins/releases/latest). All ten departments are available, each with 5 skills and an optional `<department>-lead` subagent (plugins at v0.1.0; `recruiting` v0.2.0). The subagents have been tested in Claude Code; Cowork and the Claude app checks are still open. See [PLAN.md](PLAN.md) for open questions.
+> **Status:** first release, [v0.1.0](https://github.com/bilalmoreno92/hr-team-plugins/releases/latest). All ten departments are available, each with 5 skills and an optional `<department>-lead` subagent (plugins at v0.1.0; `recruiting` v0.2.0). Tested in Claude Code, Claude chat and Cowork. See [PLAN.md](PLAN.md) for open questions.
 
 ## Departments and skills
 
@@ -74,7 +74,7 @@ Every skill works with what you give it. If something essential is missing it as
 
 The skills hold all the value. The subagents only chain a department's skills for long jobs, so every plugin is fully useful in chat.
 
-> **Team and Enterprise accounts:** an organization Owner can turn off plugins, specific plugins or self-added marketplaces. If you don't see **Add marketplace** or **Upload plugin**, or a plugin is unavailable, ask your admin to allow it. Cowork plugins require a paid plan.
+> **Team and Enterprise accounts:** an organization Owner can turn off plugins, specific plugins or self-added marketplaces. If you don't see **Add marketplace** or **Upload plugin**, or a plugin is unavailable, ask your admin to allow it. Adding the marketplace and uploading a plugin also work on a free account; Cowork requires a paid plan.
 
 ## Updating
 
