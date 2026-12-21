@@ -56,6 +56,8 @@ If the user only wants a quick draft, skip questions 2–4 and use placeholders;
 
 ## Output format
 
+Write the whole answer in the user's language (or the language they ask for), including this template's headings and labels.
+
 ```markdown
 > **Review before publishing (HR only):** [Only if step 4 found a flag: what it is and who should check it. Otherwise remove this box.]
 

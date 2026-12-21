@@ -55,6 +55,8 @@ If the user only wants a quick draft, skip the questions, use placeholders and m
 
 ## Output format
 
+Write the whole answer in the user's language (or the language they ask for), including this template's headings and labels.
+
 ```markdown
 ## Approval tracker: [Role title], [Team] · or [n] roles
 

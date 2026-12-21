@@ -57,6 +57,8 @@ If the user only wants a quick draft, skip the questions and use placeholders.
 
 ## Output format
 
+Write the whole answer in the user's language (or the language they ask for), including this template's headings and labels.
+
 ```markdown
 ## Message: [message type] · [role] · [stage]
 

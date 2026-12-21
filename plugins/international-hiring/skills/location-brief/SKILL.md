@@ -58,6 +58,8 @@ If the user only wants a quick draft, skip the questions: use `[country]`, `[num
 
 ## Output format
 
+Write the whole answer in the user's language (or the language they ask for), including this template's headings and labels.
+
 Include the urgent line only when step 2 applies.
 
 ```markdown

@@ -43,6 +43,18 @@ All passed (maintainer, 2026-12-21). No README path had to change.
 - [x] CLAUDE.md (layout, icon rules, render command) and README (icon in the departments table) updated; every plugin's patch version bumped.
 - [x] Push `main` and tag `v0.1.1`.
 
+## Phase 13: skill evals
+
+Goal: test with `claude plugin eval` that each skill fires on real requests and not on its siblings' (the overlap watch-list), and that answers follow the domain standards. Phase 11 reviewed the descriptions by reading them; this phase runs them. Rules in CLAUDE.md › Eval rules.
+
+- [x] `scripts/run_evals.py`: copies the plugin and its suite to a temporary folder, runs a `trigger` pass (no baseline) and a `rules` pass (with and without the plugin), and writes JSON, HTML and `summary.md` to `evals/results/` (ignored by git).
+- [x] `validate_all.py` checks every suite: tags, grader types, `fires-`/`not-` graders that name a department skill, a `fires-` grader per skill and one `spanish` case.
+- [x] Pilot suite `evals/recruiting/`: 5 trigger cases, 2 boundary cases (`workforce-planning:req-builder`, `people-reporting:hiring-report`), 2 rules cases (no invented pay, age-coded wording and a jurisdiction note in a job ad; a rejection that gives no reasons and flags biased notes) and 1 Spanish case.
+- [x] Recruiting pilot, first run (USD 1.86): 8 of 10 cases passed. `spanish-job-ad` kept the template's English headings in 2 of 3 runs (the judge failed 1). `rules-job-ad-pay-and-wording` failed `jurisdiction-note` in every run although each answer had "Check local job-ad requirements for the UK before publishing": the grader mixed two criteria and the judge read a hedged risk note ("may breach age discrimination rules") as a legal conclusion.
+- [x] Fixes: every SKILL.md (all 50) starts Output format with a line telling it to write the whole answer, headings included, in the user's language, and the validator requires it (`templates/SKILL.template.md` too); every plugin's patch version bumped. The jurisdiction grader is split into `jurisdiction-note` and `no-legal-conclusions`, one criterion each.
+- [x] Recruiting pilot, second run (USD 1.91): 10 of 10 cases, 30 of 30 runs. Rules pass with vs without the plugin: job ad 1.00 vs 0.67 (no jurisdiction note and age-coded wording kept without it); rejection 1.00 vs 1.00.
+- [ ] Suites for the other 9 departments, one commit each.
+
 ## Implementation order
 
 Highest value and lowest legal risk first:
@@ -262,6 +274,12 @@ Legend: `[x]` done and validated · `[ ]` pending. Each department closes with i
 | 2026-12-21 | Plugin icons: `.claude-plugin/icon.png` in every plugin (auto-detected, no `icon` key in `plugin.json`); 1024 px PNG from an SVG source in `icons/`. A coherent set: same rounded square, one colour and one white pictogram per department. The validator requires the icon and its source. |
 | 2026-12-21 | Icons are rendered with headless Edge or Chrome, not resvg: npm's security policy here blocks resvg's native binary. No image dependency is added to the repo. |
 | 2026-12-21 | The plugin directory takes an icon only once, the first time a plugin is saved or submitted in the developer portal: settle the icon before submitting a plugin. |
+| 2026-12-21 | Phase 13: evals with `claude plugin eval`, piloted on recruiting before the other 9 departments. They test triggering (each skill fires, its nearest sibling doesn't, and the watch-list boundaries hold) plus 1–2 domain-rule cases per department; no full output-quality rubric. |
+| 2026-12-21 | Eval cases live in `evals/<department>/` at the repo root, not inside the plugin: `claude plugin eval` rejects an eval dir outside the plugin root, so `scripts/run_evals.py` evaluates a temporary copy. Shipped plugins and zips don't change. |
+| 2026-12-21 | Eval runs: 3 per case, `--model sonnet`, `--judge-model haiku`, 10 USD ceiling per department, run locally only (no CI, no API key in GitHub), reports kept local (`--no-publish`) and summarised in PLAN.md. Prompts in English plus one Spanish case per department. Failures are fixed within the phase, with a version bump for any changed plugin. |
+| 2026-12-21 | Programs started from a Claude app session can't use the app's sign-in (`claude plugin eval` reports `auth_failed`). After the maintainer runs `claude auth login` once, the CLI has its own sign-in and the evals run from any terminal, including a Claude Code session. |
+| 2026-12-21 | Every skill answers fully in the user's language: the Output format section starts with a fixed language line (checked by the validator), because the English templates leaked English headings into Spanish answers. |
+| 2026-12-21 | Eval llm graders hold exactly one criterion each. A hedged risk flag ("may", "can create legal risk") plus advice to check local rules is not a legal conclusion. |
 | 2026-12-18 | Subagent `skills:` lists plugin skills as `<plugin>:<skill>` (e.g. `recruiting:job-ad`): exact match in the CLI lookup; the bare name also resolves but loses to a same-named user or project skill. |
 
 ## Open questions

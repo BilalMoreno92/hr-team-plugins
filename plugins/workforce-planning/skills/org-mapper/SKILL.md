@@ -58,6 +58,8 @@ If the user only wants a quick draft, skip the questions: map what is given and 
 
 ## Output format
 
+Write the whole answer in the user's language (or the language they ask for), including this template's headings and labels.
+
 In future-state mode, sections 1–3 show the proposed structure and section 5 is added; the restructuring flag goes on top only when a role is removed or materially changed.
 
 ````markdown

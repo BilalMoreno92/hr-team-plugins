@@ -58,6 +58,8 @@ If the user only wants a quick draft, skip the questions and use placeholders.
 
 ## Output format
 
+Write the whole answer in the user's language (or the language they ask for), including this template's headings and labels.
+
 ```markdown
 ## People: [Company], [period]
 **For:** [board / investors] · **Sources:** [hr-dashboard, headcount-plan, budget-note, other] · **Data as of:** [date] · **Minimum group size:** [5] · **Status:** draft for [CEO / founder] review

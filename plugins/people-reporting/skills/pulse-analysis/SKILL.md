@@ -55,6 +55,8 @@ If the user only wants a quick read, skip the questions, analyse what was given 
 
 ## Output format
 
+Write the whole answer in the user's language (or the language they ask for), including this template's headings and labels.
+
 ```markdown
 ## Pulse analysis: [survey name] · [month and year]
 

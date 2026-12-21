@@ -14,3 +14,6 @@ desktop.ini
 
 # Local Claude Code settings
 .claude/settings.local.json
+
+# Eval results (python scripts/run_evals.py)
+evals/results/

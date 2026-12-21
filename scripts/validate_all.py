@@ -2,8 +2,9 @@
 """Validate the whole hr-team marketplace.
 
 Runs project-specific checks (naming, portable SKILL.md frontmatter, marketplace
-consistency, plugin icons, description overlap, cross-skill references) and then `claude plugin validate` on the
-marketplace root and on every plugin, if the Claude Code CLI is installed.
+consistency, plugin icons, description overlap, cross-skill references, eval suites)
+and then `claude plugin validate` on the marketplace root and on every plugin, if
+the Claude Code CLI is installed.
 
 Usage:
     python scripts/validate_all.py            # all checks
@@ -34,6 +35,8 @@ IGNORED_PLUGIN_AGENT_KEYS = {"hooks", "mcpServers", "permissionMode", "initialPr
 MAX_SKILL_NAME = 64
 MAX_DESCRIPTION = 1024
 MAX_BODY_LINES = 500
+# First line under "## Output format" in every SKILL.md (skills answer in the user's language).
+LANGUAGE_LINE = "Write the whole answer in the user's language (or the language they ask for), including this template's headings and labels."
 SOFT_BODY_LINES = 150
 # Plugin icon: .claude-plugin/icon.png, as the plugin directory checks expect.
 ALLOWED_MANIFEST_DIR = {"plugin.json", "icon.png"}
@@ -41,6 +44,10 @@ PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 ICON_MIN_PX = 512
 ICON_MAX_PX = 2048
 ICON_MAX_BYTES = 2 * 1024 * 1024
+# Eval suites: evals/<department>/<case>/prompt.md + graders/*.md (see scripts/run_evals.py).
+EVALS = ROOT / "evals"
+EVAL_PASSES = {"trigger", "rules"}
+GRADER_TYPES = {"llm", "regex", "tool_used", "tool_order", "file_exists", "baseline"}
 
 
 class Report:
@@ -164,6 +171,11 @@ def check_skill(report: Report, skill_dir: Path, plugin_name: str, phrases: dict
         report.warn(where, f"body has {n} lines (target {SOFT_BODY_LINES} or fewer)")
     if "HOW TO USE THIS TEMPLATE" in body:
         report.error(where, "template instructions were left in the skill")
+    after = body.split("\n## Output format\n", 1)
+    if len(after) != 2:
+        report.error(where, "missing '## Output format' section")
+    elif after[1].strip().splitlines()[0].strip() != LANGUAGE_LINE:
+        report.error(where, f"'## Output format' must start with the language line: {LANGUAGE_LINE}")
 
 
 def check_agent(report: Report, agent_file: Path) -> None:
@@ -308,6 +320,74 @@ def check_references(report: Report, plugin_dirs: list[Path]) -> None:
                 report.error(rel(agent), f"skills preload must list the department's skills as <plugin>:<skill>; missing {missing}, unexpected {extra}")
 
 
+def check_evals(report: Report, plugin_dirs: list[Path]) -> int:
+    """Check every eval suite in evals/<department>/; returns the number of suites.
+
+    Each case needs a prompt.md tagged `trigger` or `rules` and at least one grader.
+    Skill graders are named fires-<skill>.md or not-<skill>.md and must name a
+    skill of the department. Every skill needs a fires-<skill> grader in a trigger
+    case, and each suite needs one case tagged `spanish`.
+    """
+    if not EVALS.is_dir():
+        return 0
+    skills_by_plugin = {d.name: {p.name for p in (d / "skills").iterdir() if p.is_dir()}
+                        for d in plugin_dirs if (d / "skills").is_dir()}
+    suites = sorted(p for p in EVALS.iterdir() if p.is_dir() and p.name != "results")
+    for suite in suites:
+        where = rel(suite)
+        if suite.name not in skills_by_plugin:
+            report.error(where, f"no plugin named '{suite.name}' in the marketplace")
+            continue
+        skills = skills_by_plugin[suite.name]
+        fired: set[str] = set()
+        spanish = False
+        cases = sorted(p for p in suite.iterdir() if p.is_dir())
+        if not cases:
+            report.error(where, "eval suite has no cases")
+        for case in cases:
+            cwhere = rel(case)
+            if not KEBAB.match(case.name):
+                report.error(cwhere, "case folder name is not kebab-case")
+            prompt = case / "prompt.md"
+            if not prompt.is_file():
+                report.error(cwhere, "missing prompt.md")
+                continue
+            fields, body = parse_frontmatter(prompt.read_text(encoding="utf-8"))
+            tags = set(re.findall(r"[a-z][a-z0-9-]*", (fields or {}).get("tags", "")))
+            passes = tags & EVAL_PASSES
+            if len(passes) != 1:
+                report.error(rel(prompt), "tags must include exactly one of 'trigger' or 'rules'")
+            spanish |= "spanish" in tags
+            if not body.strip():
+                report.error(rel(prompt), "empty prompt")
+            graders = sorted((case / "graders").glob("*.md")) if (case / "graders").is_dir() else []
+            if not graders:
+                report.error(cwhere, "no graders in graders/*.md")
+            for grader in graders:
+                gfields, _ = parse_frontmatter(grader.read_text(encoding="utf-8"))
+                gtype = (gfields or {}).get("type", "")
+                if gtype not in GRADER_TYPES:
+                    report.error(rel(grader), f"unknown grader type '{gtype}'")
+                m = re.match(r"^(fires|not)-(.+)$", grader.stem)
+                if not m:
+                    continue
+                kind, skill = m.groups()
+                if skill not in skills:
+                    report.error(rel(grader), f"'{skill}' is not a skill of '{suite.name}'")
+                    continue
+                if gtype != "tool_used" or skill not in (gfields or {}).get("input_match", ""):
+                    report.error(rel(grader), f"must be a tool_used grader whose input_match names '{skill}'")
+                if kind == "not" and not ((gfields or {}).get("min") == "0" and (gfields or {}).get("max") == "0"):
+                    report.error(rel(grader), "a not-<skill> grader needs min: 0 and max: 0")
+                if kind == "fires" and "trigger" in passes:
+                    fired.add(skill)
+        for skill in sorted(skills - fired):
+            report.error(where, f"no trigger case with a fires-{skill} grader")
+        if not spanish:
+            report.error(where, "no case tagged 'spanish'")
+    return len(suites)
+
+
 def run_cli(report: Report, targets: list[Path], strict: bool) -> None:
     claude = shutil.which("claude")
     if not claude:
@@ -369,8 +449,9 @@ def main() -> int:
                 report.warn(rel(p), "plugin folder is not listed in marketplace.json")
 
     check_references(report, plugin_dirs)
+    suites = check_evals(report, plugin_dirs)
 
-    print(f"Project checks: {len(entries)} plugin(s), {len(descriptions)} skill(s)")
+    print(f"Project checks: {len(entries)} plugin(s), {len(descriptions)} skill(s), {suites} eval suite(s)")
     if not args.no_cli:
         run_cli(report, [ROOT] + plugin_dirs, args.strict)
 

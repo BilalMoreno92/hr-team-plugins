@@ -63,6 +63,8 @@ If the user only wants a quick draft, skip the questions and use placeholders.
 
 ## Output format
 
+Write the whole answer in the user's language (or the language they ask for), including this template's headings and labels.
+
 ```markdown
 > **Review before sending:** [Only if a red flag applies: what it is, that it may need consultation or individual agreement depending on the country, and that legal review is recommended. Otherwise remove this box.]
 

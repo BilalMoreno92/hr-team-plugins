@@ -58,6 +58,8 @@ If the user only wants a quick draft, skip the questions: build the skills list,
 
 ## Output format
 
+Write the whole answer in the user's language (or the language they ask for), including this template's headings and labels.
+
 In individual mode, the matrix has one column for the person plus an Evidence column, and the aggregated view is left out.
 
 ```markdown

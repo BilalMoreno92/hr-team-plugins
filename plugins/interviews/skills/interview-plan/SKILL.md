@@ -51,6 +51,8 @@ If no scorecard is given, derive 4–6 competencies from the responsibilities an
 
 ## Output format
 
+Write the whole answer in the user's language (or the language they ask for), including this template's headings and labels.
+
 ```markdown
 ## Interview plan: [Job title]
 

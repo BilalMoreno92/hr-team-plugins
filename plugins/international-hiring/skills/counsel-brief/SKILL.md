@@ -51,6 +51,8 @@ If the user wants a quick draft, proceed with placeholders and mark every fact "
 
 ## Output format
 
+Write the whole answer in the user's language (or the language they ask for), including this template's headings and labels.
+
 Include the urgent line only when step 2 applies.
 
 ```markdown

@@ -15,10 +15,12 @@ plugins/<department>/
   skills/<skill>/SKILL.md           # 5 skills: the core of the project
   agents/<department>-lead.md       # 1 optional orchestrator, added when the 5 skills exist
 icons/<department>.svg              # icon sources (not shipped in the zips)
+evals/<department>/<case>/          # eval cases: prompt.md + graders/*.md (not shipped in the zips)
 templates/SKILL.template.md         # mandatory starting point for every skill
 templates/AGENT.template.md         # mandatory starting point for every subagent
 scripts/validate_all.py             # full validation (project checks + claude plugin validate)
 scripts/package_plugin.py           # builds dist/<plugin>-<version>.zip for "Upload plugin"
+scripts/run_evals.py                # runs a department's eval suite with claude plugin eval
 ```
 
 No `hooks/`, `bin/`, `commands/`, `.mcp.json` or `CLAUDE.md` inside plugins.
@@ -47,6 +49,7 @@ Start from [templates/SKILL.template.md](templates/SKILL.template.md) and delete
 - **Frontmatter: portable keys only.** Use `name`, `description` and `metadata.department`. The app also accepts `license`, `compatibility` and `allowed-tools`, but we don't use them. Any other key (`argument-hint`, `when_to_use`, `disable-model-invocation`, `model`, `context`…) is a hard error outside Claude Code.
 - **`description`:** one line in the third person, at most 1,024 characters (aim for 400–800), no `<` or `>`. Structure: what it does and what it returns, then "Use when the user asks to …, or says things like "…", "…"", then "Not for … (sibling-skill)". Use real user phrases in English, and never reuse a quoted phrase from another skill (the validator checks this).
 - **Body sections, in order:** title + one-line outcome · When to use / Not for · Inputs (required items with "ask if missing", max 4 questions in one message; optional items become `[placeholders]`) · Steps · Output format (Markdown template) · Good practice · Limits and escalation.
+- **Answer language:** the Output format section starts with the line "Write the whole answer in the user's language (or the language they ask for), including this template's headings and labels." The templates are in English, and without this line answers kept the English headings (Phase 13 evals). The validator checks it.
 - **Domain standards:**
   - Use inclusive language and check for bias in hiring and evaluation.
   - Ask only for the employee or candidate personal data the task needs, and suggest anonymising.
@@ -73,6 +76,19 @@ Start from [templates/AGENT.template.md](templates/AGENT.template.md).
 - Edit the SVG, then render the PNG again (see Commands). Don't edit the PNG by hand.
 - The plugin directory takes a plugin's icon only once, the first time the plugin is saved or submitted in the developer portal. Settle the icon before submitting.
 
+## Eval rules
+
+Each department has an eval suite in `evals/<department>/`, run with `claude plugin eval` through `scripts/run_evals.py`. The suite lives outside the plugin, so the plugin folders and zips don't change. `claude plugin eval` only reads cases inside the plugin folder, so the script copies the plugin and its suite to a temporary folder first.
+
+- **Case:** a kebab-case folder with `prompt.md` (frontmatter `tags`, `max_turns: 4`, `allowed_tools: [Skill]`; the body is the user's message) and `graders/*.md`.
+- **Two passes**, set by the tag. `trigger` cases run without a baseline arm, because Skill graders don't score with one. `rules` cases run with and without the plugin, so the report shows what the plugin adds.
+- **Trigger cases:** one per skill, with a `fires-<skill>.md` grader (`type: tool_used`, `tool: Skill`, `input_match: '"skill"\s*:\s*"(?:<department>:)?<skill>"'`) and a `not-<sibling>.md` grader for the nearest sibling (same, plus `min: 0` and `max: 0`). Add one boundary case for each watch-list pair that touches the department: a request for the other department's skill must not fire this one's.
+- **Rules cases:** 1–2 per department, with `llm` graders (one criterion per file) for the domain standards: no invented pay, policies, names or dates; inclusive language and bias checks; a jurisdiction note with no legal conclusions; escalation to counsel.
+- **Language:** prompts in English and in fresh words, never a quoted trigger phrase from a description. One case per suite is in Spanish and tagged `spanish` to check that the skill fires and answers in the user's language.
+- **Runs:** 3 runs per case, `--model sonnet`, `--judge-model haiku`, a cost ceiling per department (default 10 USD), and `--no-publish`. Results go to `evals/results/` (ignored by git). Record the totals and the cost in PLAN.md.
+- **Sign-in:** the runs use the CLI's own sign-in and your plan. Programs started from a Claude app session can't use the app's sign-in, so run `claude auth login` once in a terminal; after that the evals run from any terminal or Claude Code session.
+- The validator checks the structure: tags, grader types, that `fires-`/`not-` graders name a skill of the department, a `fires-` grader for every skill and one `spanish` case.
+
 ## Versioning
 
 - `version` lives **only** in each `plugin.json` (semver, starting at `0.1.0`). Never put it in the marketplace entry.
@@ -89,6 +105,7 @@ Start from [templates/AGENT.template.md](templates/AGENT.template.md).
    - `python scripts/validate_all.py`, which runs `claude plugin validate .` and the same command on every plugin. Fix until it passes.
    - Check that the new descriptions don't overlap other skills (see the overlap watch-list in PLAN.md).
    - Check that every skill works without the subagent and without Claude Code-only tools.
+   - If a department's skills or descriptions changed: `python scripts/run_evals.py <department>`, and fix until every case passes.
 6. **Close:**
    - Update PLAN.md: tick what's done and record the decisions.
    - Commit with a clear message.
@@ -104,6 +121,8 @@ claude plugin validate .                    # marketplace only
 claude plugin validate plugins/<department> # one plugin
 python scripts/package_plugin.py <department>   # dist/<department>-<version>.zip
 python scripts/package_plugin.py --all
+python scripts/run_evals.py <department>    # eval suite: trigger + rules passes (signed-in claude, uses your plan)
+python scripts/run_evals.py <department> --pass trigger --case "trigger-*" --runs 1   # quick subset
 
 # Render one icon from its SVG with headless Edge or Chrome (absolute paths; 1024 px, transparent corners).
 # Run one render at a time: the browser returns before the PNG is written.

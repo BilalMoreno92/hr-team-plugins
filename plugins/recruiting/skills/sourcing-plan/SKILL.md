@@ -62,6 +62,8 @@ Inbound applicants and referrals usually convert differently from cold outreach;
 
 ## Output format
 
+Write the whole answer in the user's language (or the language they ask for), including this template's headings and labels.
+
 ```markdown
 ## Target profile
 - **Titles to search:** [current and adjacent titles]

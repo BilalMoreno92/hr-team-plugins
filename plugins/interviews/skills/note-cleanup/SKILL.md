@@ -51,6 +51,8 @@ If the user only wants a quick tidy-up, skip questions 2 and 3, group by theme a
 
 ## Output format
 
+Write the whole answer in the user's language (or the language they ask for), including this template's headings and labels.
+
 ```markdown
 ## Interview notes: [Candidate ID] · [Role title]
 

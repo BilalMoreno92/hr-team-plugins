@@ -52,6 +52,8 @@ If the user only wants a quick draft, skip the questions and use placeholders.
 
 ## Output format
 
+Write the whole answer in the user's language (or the language they ask for), including this template's headings and labels.
+
 ```markdown
 ## Offer packet: [first name or candidate ID] · [role] · [level]
 **Status:** [draft / pending approval / approved] · **Country:** [country/region] · **For:** [hiring manager role, HR]

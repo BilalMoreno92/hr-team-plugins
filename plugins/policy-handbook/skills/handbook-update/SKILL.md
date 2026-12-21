@@ -56,6 +56,8 @@ If the user only wants a quick draft, skip the questions and use placeholders.
 
 ## Output format
 
+Write the whole answer in the user's language (or the language they ask for), including this template's headings and labels.
+
 ```markdown
 > **Draft — not legal advice.** Changes to a handbook or policy may need consultation, notice or individual agreement depending on the country and the employment contracts. Have the items in section 5 reviewed by an employment lawyer before publishing.
 

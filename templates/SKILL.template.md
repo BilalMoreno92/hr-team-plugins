@@ -22,7 +22,8 @@ Frontmatter rules (portable across Claude chat, Cowork and Claude Code):
 - metadata.department: the plugin (department) name.
 
 Body rules:
-- English. The skill answers in the language the user writes in.
+- English. The skill answers in the language the user writes in: keep the
+  language line at the top of Output format.
 - Under 150 lines when possible (hard limit 500).
 - Fully standalone: no dependency on a subagent, terminal, local files or any
   Claude Code-only tool. Files/tools are optional extras; otherwise ask the
@@ -66,6 +67,8 @@ If the user only wants a quick draft, skip the questions and use placeholders.
 4. **Offer adjustments.** ...
 
 ## Output format
+
+Write the whole answer in the user's language (or the language they ask for), including this template's headings and labels.
 
 ```markdown
 ## Section
